@@ -1,0 +1,59 @@
+---
+title: "Example MultLinearModel"
+output: html_document
+date: "2025-11-03"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+```{r}
+
+#
+#          Author: Dr Eugene O'Loughlin
+#     Video Title: How To... Make a Prediction using a Multiple Linear Regression Model in R
+#    Video Number: #102
+#
+# Load Marketing Data Set from datarium package
+
+#install.packages('datarium', dependencies = TRUE, repos='http://cran.rstudio.com/')
+library(datarium)
+#
+# View first six lines
+head(marketing)
+#
+# Dependent variable: sales
+# Independent variables: youtube, facebook, and newspaper
+#
+# Check for multicollinearity
+cor(marketing, method = "pearson")   # none found
+#
+# Create model 
+salesModel <- lm(sales ~ youtube + facebook + newspaper, data = marketing)
+summary(salesModel)
+#
+# Model can be written as: 
+# 
+# sales = 3.526667 + 0.045765 * youtube + 0.188530 * facebook - 0.001037 * newspaper
+#
+# Manual Prediction
+youtube <- 100
+facebook <- 50
+newspaper <- 75
+#
+sales <- 3.526667 + 0.045765 * youtube + 0.188530 * facebook - 0.001037 * newspaper
+print(sales)
+
+#Interpretation of B1:
+# This predict that if I use 100USD on youtube, 50USD on facebook and 75USD on newpaper on my advertisement I can expect using my model 17.45189 unit of sales.
+#
+# What are predicted values for each of the 200 Sales figures?
+predict(salesModel)
+#
+predict(salesModel, data.frame(youtube = 100, facebook = 50, newspaper = 75))
+
+```
+

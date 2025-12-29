@@ -1,0 +1,316 @@
+##################
+Join example
+##################
+
+select genres.Name
+from tracks, genres
+where tracks.GenreId = genres.GenreId
+and tracks.Name = 'Sing Joyfully';
+
+select genres.Name
+from tracks join genres
+where tracks.Name = 'Sing Joyfully';
+
+select genres.Name
+from tracks join genres
+on tracks.GenreId = genres.GenreId
+where tracks.Name = 'Sing Joyfully';
+
+select genres.Name
+from tracks natural join genres
+where tracks.Name = 'Sing Joyfully';
+
+select GenreId, Name as GenreName
+from genres
+limit 10;
+
+select GenreName
+from tracks
+natural join
+(select GenreId, Name as GenreName
+from genres)
+where tracks.Name = 'Sing Joyfully';
+
+#################
+Employees and Customers
+#################
+
+-----------
+Query 1
+-----------
+
+select ReportsTo from employees;
+
+select *
+from employees
+where EmployeeId = 1;
+
+select firstName, LastName
+from employees
+where EmployeeId = 1;
+
+select firstName, LastName, Title
+from employees
+where EmployeeId = 1
+or EmployeeId = 2;
+
+select B.firstName, B.LastName
+from employees as A, employees as B
+where A.ReportsTo = B.EmployeeId;
+
+select B.firstName, B.LastName, B.EmployeeId
+from employees as A, employees as B
+where A.ReportsTo = B.EmployeeId;
+
+select B.firstName, B.LastName, B.EmployeeId, A.firstName
+from employees as A, employees as B
+where A.ReportsTo = B.EmployeeId;
+
+-----------
+Query 2
+-----------
+
+select City from customers
+union
+select City from employees;
+
+-----------
+Query 3
+-----------
+
+select City from customers
+union all
+select City from employees;
+
+select City from customers
+intersect
+select City from employees;
+
+select employees.City
+from employees, customers
+where employees.City = customers.City;
+
+select customers.City
+from employees, customers
+where employees.City = customers.City;
+
+-----------
+Query 4
+-----------
+
+select count(CustomerId) as DifferentIds, City
+from customers
+group by City
+having DifferentIds >= 2;
+
+select c1.City
+from customers as c1, customers as c2
+where c1.CustomerId <> c2.CustomerId
+and c1.City = c2.City;
+
+select distinct c1.City
+from customers as c1, customers as c2
+where c1.CustomerId <> c2.CustomerId
+and c1.City = c2.City;
+
+-------------
+Query 5
+-------------
+
+select City
+from customers
+except
+select City
+from employees;
+
+-------------
+Query 6
+-------------
+
+select SupportRepId
+from customers
+except
+select EmployeeId
+from employees;
+
+-------------
+Query 7
+-------------
+
+select EmployeeId
+from employees
+except
+select SupportRepId
+from customers;
+
+-------------
+Query 8
+-------------
+
+select EmployeeId
+from employees
+except
+select ReportsTo
+from employees;
+
+select EmployeeId, FirstName, LastName
+from employees
+except
+select ReportsTo, FirstName, LastName
+from employees;
+
+select EmployeeId, FirstName, LastName
+from
+( select EmployeeId
+  from employees
+  except
+  select ReportsTo
+  from employees) natural join employees;
+
+###################
+Playlists and Tracks
+###################
+
+-------------
+Query 1
+-------------
+
+select count(TrackId)
+from tracks;
+
+select count(*)
+from tracks;
+
+-------------
+Query 2
+-------------
+
+select sum(Milliseconds)
+from tracks;
+
+one millisecond is 1 / 3600000 hour
+
+select sum(Milliseconds / 3600000)
+from tracks;
+
+select sum(Milliseconds / 3600000) as Duration
+from tracks;
+
+-------------
+Query 3
+-------------
+
+select PlaylistId, sum(Milliseconds / 6000) as Duration
+from playlist_track natural join tracks;
+
+select PlaylistId, sum(Milliseconds / 6000) as Duration
+from playlist_track natural join tracks
+group by PlaylistId;
+
+select PlaylistId, Milliseconds, TrackId
+from playlist_track natural join tracks
+limit 10;
+
+with totals as (
+  select PlaylistId, sum(Milliseconds / 6000) as Duration
+  from playlist_track natural join tracks
+  group by PlaylistId
+)
+select Name, Duration
+from playlists natural join totals;
+
+select Name, Duration
+from
+( select PlaylistId, sum(Milliseconds / 6000) as Duration
+  from playlist_track natural join tracks
+  group by PlaylistId ) 
+natural join playlists;
+
+
+-------------
+Query 4
+-------------
+
+with totals as (
+  select PlaylistId, sum(Milliseconds / 6000) as Duration
+  from playlist_track natural join tracks
+  group by PlaylistId
+)
+select max(Duration) as Maximum
+from totals;
+
+with totals as (
+  select PlaylistId, sum(Milliseconds / 6000) as Duration
+  from playlist_track natural join tracks
+  group by PlaylistId
+), max_duration as (
+  select max(Duration) as Duration
+  from totals
+)
+select * from
+totals natural join max_duration;
+
+with totals as (
+  select PlaylistId, sum(Milliseconds / 6000) as Duration
+  from playlist_track natural join tracks
+  group by PlaylistId
+), max_duration as (
+  select max(Duration) as Duration
+  from totals
+), ids_max_duration as (
+  select * from
+  totals natural join max_duration
+)
+select PlaylistId, Name, Duration
+from ids_max_duration natural join playlists;
+
+with totals as (
+  select PlaylistId, sum(Milliseconds / 6000) as Duration
+  from playlist_track natural join tracks
+  group by PlaylistId
+), max_duration as (
+  select max(Duration) as Duration
+  from totals
+)
+select * from max_duration;
+
+-------------
+Query 5
+-------------
+
+select TrackId
+from playlist_track
+where PlaylistId = 1
+except
+select TrackId
+from playlist_track
+where PlaylistId = 8
+union
+select TrackId
+from playlist_track
+where PlaylistId = 8
+except
+select TrackId
+from playlist_track
+where PlaylistId = 1;
+
+with in_one_not_in_eight as (
+  select TrackId
+  from playlist_track
+  where PlaylistId = 1
+  except
+  select TrackId
+  from playlist_track
+  where PlaylistId = 8
+), in_eight_not_in_one as (
+  select TrackId
+  from playlist_track
+  where PlaylistId = 8
+  except
+  select TrackId
+  from playlist_track
+  where PlaylistId = 1
+)
+select * from in_one_not_in_eight
+union
+select * from in_eight_not_in_one;

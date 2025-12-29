@@ -1,0 +1,17 @@
+---
+title: "Class 4/11 ggplot"
+output: html_document
+date: "2025-11-04"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+```{r}
+library(ggplot2)
+gg1 <- ggplot(mtcars, aes(hp, mpg)) +
+        geom_point() + labs(x = "Horsepower",y= "Miles Per Gallon", color="# of Cylinders")+
+        theme_bw()
+
+```
+

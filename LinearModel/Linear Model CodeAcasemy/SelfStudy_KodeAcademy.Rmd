@@ -1,0 +1,46 @@
+---
+title: "Session2 R pro"
+output: html_document
+date: "2025-11-16"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+#Simple Linear
+```
+library(readr)
+library(dplyr)
+library(ggplot2)
+
+```{r read_data}
+#read in data
+conversion <- read.csv("conversion.csv")
+head(conversion)
+str(conversion)
+```
+
+```{r create_viz}
+# save viz to object
+clicks_dist <- conversion %>% ggplot(aes(clicks)) + geom_bar()
+
+# print out viz object 
+print(clicks_dist)
+
+# declare mode of clicks
+clicks_mode <- 0
+print(clicks_mode)
+```
+
+```{r compute_cor}
+# compute correlation
+correlation <- cor.test(conversion$total_convert, conversion$clicks)
+
+
+# print out estimate value
+correlation$estimate
+```
+

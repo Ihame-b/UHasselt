@@ -1,0 +1,180 @@
+// =========================
+// USERS (some are also AUTHORS)
+// =========================
+CREATE (alice:User {
+  first_name: 'Alice',
+  last_name: 'Johnson',
+  birth_date: date('1990-04-12'),
+  address: '123 Maple Street',
+  company: 'TechCorp'
+});
+
+CREATE (bob:User:Author {
+  first_name: 'Bob',
+  last_name: 'Smith',
+  birth_date: date('1985-08-30'),
+  address: '456 Oak Avenue',
+  company: 'TechCorp'
+});
+
+CREATE (carol:User:Author {
+  first_name: 'Carol',
+  last_name: 'Lee',
+  birth_date: date('1992-11-05'),
+  address: '789 Pine Road',
+  company: 'EduSoft'
+});
+
+CREATE (david:User {
+  first_name: 'David',
+  last_name: 'Kim',
+  birth_date: date('1988-03-22'),
+  address: '321 Birch Lane',
+  company: 'HealthWorks'
+});
+
+// =========================
+// FRIENDSHIPS / FOLLOWS
+// =========================
+MATCH (alice:User {first_name: 'Alice', last_name: 'Johnson'}),
+      (bob:User {first_name: 'Bob', last_name: 'Smith'}),
+      (carol:User {first_name: 'Carol', last_name: 'Lee'}),
+      (david:User {first_name: 'David', last_name: 'Kim'})
+CREATE (alice)-[:FRIENDS]->(bob),
+       (bob)-[:FRIENDS]->(alice),
+       (alice)-[:FRIENDS]->(carol),
+       (carol)-[:FRIENDS]->(alice),
+       (bob)-[:FOLLOWS]->(david),
+       (david)-[:FOLLOWS]->(alice),
+       (david)-[:FOLLOWS]->(carol);
+
+
+// =========================
+// NON-USER AUTHORS
+// =========================
+CREATE (thomas:Author {
+  first_name: 'Thomas H.',
+  last_name: 'Cormen'
+});
+
+CREATE (robert:Author {
+  first_name: 'Robert C.',
+  last_name: 'Martin'
+});
+
+// =========================
+// BOOKS
+// =========================
+CREATE (graphdb:Book {
+  ID: 'B001',
+  title: 'Graph Databases Explained',
+  ISBN: '978-0-123456-01-2'
+});
+
+CREATE (algo:Book {
+  ID: 'B002',
+  title: 'Introduction to Algorithms',
+  ISBN: '978-0-262033-84-8'
+});
+
+CREATE (neo4jbook:Book {
+  ID: 'B003',
+  title: 'Neo4j in Action',
+  ISBN: '978-0-765432-10-7'
+});
+
+CREATE (cleancode:Book {
+  ID: 'B004',
+  title: 'Clean Code',
+  ISBN: '978-0-131235-46-5'
+});
+
+// =========================
+// HAS_AUTHOR relationships
+// =========================
+MATCH (graphdb:Book {ID: 'B001'}),
+      (algo:Book {ID: 'B002'}),
+      (neo4jbook:Book {ID: 'B003'}),
+      (cleancode:Book {ID: 'B004'}),
+      (carol:User {first_name: 'Carol', last_name: 'Lee'}),
+      (thomas:Author {first_name: 'Thomas H.', last_name: 'Cormen'}),
+      (bob:User {first_name: 'Bob', last_name: 'Smith'}),
+      (robert:Author {first_name: 'Robert C.', last_name: 'Martin'})
+CREATE (graphdb)-[:HAS_AUTHOR]->(carol),
+       (algo)-[:HAS_AUTHOR]->(thomas),
+       (neo4jbook)-[:HAS_AUTHOR]->(bob),
+       (cleancode)-[:HAS_AUTHOR]->(robert);
+
+// =========================
+// BORROWED relationships
+// =========================
+// Alice
+MATCH (alice:Person {first_name: 'Alice'}), (graphdb:Book {title: 'Graph Databases Explained'})
+CREATE (alice)-[:BORROWED {
+  borrow_date: date('2023-05-01'),
+  return_date: date('2023-05-20')
+}]->(graphdb);
+
+MATCH (alice:Person {first_name: 'Alice'}), (cleancode:Book {title: 'Clean Code'})
+CREATE (alice)-[:BORROWED {
+  borrow_date: date('2023-06-15'),
+  return_date: date('2023-07-01')
+}]->(cleancode);
+
+// Bob
+MATCH (bob:Person {first_name: 'Bob'}), (algo:Book {title: 'Introduction to Algorithms'})
+CREATE (bob)-[:BORROWED {
+  borrow_date: date('2023-04-10'),
+  return_date: date('2023-05-05')
+}]->(algo);
+
+MATCH (bob:Person {first_name: 'Bob'}), (graphdb:Book {title: 'Graph Databases Explained'})
+CREATE (bob)-[:BORROWED {
+  borrow_date: date('2023-08-01'),
+  return_date: date('2023-08-25')
+}]->(graphdb);
+
+// Carol
+MATCH (carol:Person {first_name: 'Carol'}), (cleancode:Book {title: 'Clean Code'})
+CREATE (carol)-[:BORROWED {
+  borrow_date: date('2023-03-01'),
+  return_date: date('2023-03-20')
+}]->(cleancode);
+
+// David
+MATCH (david:Person {first_name: 'David'}), (neo4jbook:Book {title: 'Neo4j in Action'})
+CREATE (david)-[:BORROWED {
+  borrow_date: date('2023-09-01'),
+  return_date: date('2023-09-20')
+}]->(neo4jbook);
+
+MATCH (david:Person {first_name: 'David'}), (graphdb:Book {title: 'Graph Databases Explained'})
+CREATE (david)-[:BORROWED {
+  borrow_date: date('2023-10-01')
+}]->(graphdb);
+
+
+########UPDATE - Exercise 3
+MATCH (p:User {first_name: 'Alice', last_name: 'Johnson'})
+SET p.address = '555 Elm Street'
+RETURN p;
+
+MATCH (p:User {first_name: 'Bob', last_name: 'Smith'})
+SET p.company = 'Data Works'
+RETURN p;
+
+MATCH (p:User {first_name: 'Carol', last_name: 'Lee'})
+SET p.last_name = 'Chen'
+RETURN p;
+
+MATCH (p:User {first_name: 'David', last_name: 'Kim'})
+SET p.birth_date = date('1987-12-15')
+RETURN p;
+
+
+
+
+
+
+
+

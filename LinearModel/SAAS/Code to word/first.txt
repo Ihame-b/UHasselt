@@ -1,0 +1,28 @@
+libname datasets '/home/u64378159/';
+proc import DATAFILE= '/home/u64378159/micesurvival.csv' 
+            OUT= datasets.micesurvival
+            DBMS=csv replace;
+     GETNAMES=YES;
+     DATAROW=2; 
+RUN;
+
+proc print data=datasets.micesurvival;
+run;
+
+/* Question2 */
+/* non_additive two_way ANOVA */
+proc glm data=datasets.micesurvival;
+	class poison treat;
+	model time = poison treat poison*treat;
+run;
+/* additive two_way ANOVA */
+proc glm data=datasets.micesurvival;
+	class poison treat;
+	model time = poison treat;
+run;
+
+
+proc glm data=datasets.micesurvival plots= ( diagnostics residuals ( SMOOTH));
+    class poison treat;
+    model time = poison treat / solution;
+run;

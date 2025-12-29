@@ -1,0 +1,156 @@
+---
+title: "data visualization etude of 1"
+author: "jean bosco Ishimwe"
+date: "`r Sys.Date()`"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+```{r}
+library(ggplot2)
+library(plotly)
+library(gganimate)
+library(gifski)
+library(dplyr)
+library(tidyr)
+library(gridExtra)
+library(cowplot)
+library(COVID19)
+
+str(iris)
+
+```
+```{r}
+iris$Petal.Length.Disc <- factor(ifelse(iris$Petal.Length>=mean(iris$Petal.Length),"LargePetalLength","SmallPetalLength"),
+                                 levels=c("SmallPetalLength","LargePetalLength"))
+iris$Petal.Width.Disc <- factor(ifelse(iris$Petal.Width>=mean(iris$Petal.Width),"LargePetalWidth","SmallPetalWidth"),
+                                levels=c("SmallPetalWidth","LargePetalWidth"))
+
+
+ggplot(iris,aes(x = Sepal.Length, y = Sepal.Width))+
+  geom_point()+
+  labs(x = "Length of sepal", y = "width of sepal")+
+  ggtitle("scatter plot of Iris Data")
+```
+
+```{r}
+ggplot(iris,aes(x = Sepal.Length, y = Sepal.Width , col= Species))+
+  geom_point()+
+  labs(x = "Length of sepal", y = "width of sepal")+
+  ggtitle("scatter plot of Iris Data")
+```
+```{r}
+ggplot(iris,aes(x = Sepal.Length, y = Sepal.Width , col= Species,shape = Species,))+
+  geom_point()+
+  labs(x = "Length of sepal", y = "width of sepal")+
+  ggtitle("scatter plot of Iris Data")
+```
+```{r}
+ggplot(iris,aes(x = Sepal.Length, y = Sepal.Width , col= Sepal.Length,shape = Species,))+
+  geom_point()+
+  labs(x = "Length of sepal", y = "width of sepal")+
+  ggtitle("scatter plot of Iris Data")
+```
+```{r}
+ggplot(iris,aes(x = Sepal.Length, y = Sepal.Width , col= Petal.Length,shape = Species,))+
+  geom_point()+
+  labs(x = "Length of sepal", y = "width of sepal")+
+  ggtitle("scatter plot of Iris Data")+
+  scale_color_continuous(type = "viridis")
+```
+
+
+```{r}
+ggplot(iris,aes(x = Sepal.Length, y = Sepal.Width , col= Species,shape = Species,))+
+  geom_point()+
+  labs(x = "Length of sepal", y = "width of sepal")+
+  ggtitle("scatter plot of Iris Data")+
+  facet_wrap(~Species)
+```
+```{r}
+ggplot(iris,aes(x = Sepal.Length, y = Sepal.Width , col= Species,shape = Species,))+
+  geom_point()+
+  labs(x = "Length of sepal", y = "width of sepal")+
+  ggtitle("scatter plot of Iris Data")+
+  facet_wrap(Petal.Length.Disc~Petal.Width.Disc)
+```
+
+```{r}
+ggplot(iris,aes(x = Sepal.Length, y = Sepal.Width , col= Species,shape = Species,))+
+  geom_point()+
+  labs(x = "Length of sepal", y = "width of sepal")+
+  ggtitle("scatter plot of Iris Data")+
+  facet_wrap(Petal.Length.Disc~Petal.Width.Disc)+
+  theme_bw()
+```
+```{r}
+ggplot(iris,aes(x = Sepal.Length, y = Sepal.Width , col= Species,shape = Species,))+
+  geom_point()+
+  labs(x = "Length of sepal", y = "width of sepal")+
+  ggtitle("scatter plot of Iris Data")+
+  facet_wrap(Petal.Length.Disc~Petal.Width.Disc)+
+  theme_bw()+
+  scale_y_continuous(breaks = seq(2,6,1))
+```
+
+```{r}
+ggplot(iris , aes( x = Species, y = Sepal.Length))+
+  geom_boxplot()+
+  geom_jitter( width = 0.2 , height = 0, aes(col = Sepal.Width))+
+  scale_color_continuous(type = "viridis")+
+  theme_bw()
+
+```
+
+```{r}
+set.seed(1234)
+n <- 20
+x1 <- rnorm(n) ; x2 <- rnorm(n)
+y1 <- 2* x1 + rnorm(n)
+y2 <- 3* x2 + (2 + rnorm(n))
+A <- as.factor(rep(c(1,2), each = n))
+df <- data.frame(x= c(x1,x2), y = c(y1,y2) , A=A)
+fm = lm(y~x+A,data = df)
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,11 @@
+r = 0.07
+years_ten = 10
+years_twety = 20
+years_thirty = 30
+principal = float(input("Enter the amount to be invested: "))
+amount_10_years = principal * (1 + r) ** years_ten
+amount_20_years = principal * (1 + r) ** years_twety
+amount_30_years = principal * (1 + r) ** years_thirty
+print(f"10 years = {int(amount_10_years)}")
+print(f"20 years = {int(amount_20_years)}")
+print(f"30 years = {int(amount_30_years)}")

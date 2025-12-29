@@ -1,0 +1,67 @@
+---
+title: "Analysis of Major League Baseball data from (1986-1987)"
+author: "Jean bosco Ishimwe"
+date: "`r Sys.Date()`"
+output: beamer_presentation
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.align = "center")
+
+# Packages
+library(ISLR2)
+library(dplyr)
+library(ggplot2)
+library(broom)
+library(knitr)
+```
+
+## Credit Data — Multiple Linear Regression Diagnostics
+
+Dataset: ISLR2::Credit
+Response: Balance
+Predictors: all numeric variables
+
+## Sample of model variables (5 observations)
+
+```{r}
+model_frame %>% 
+  head(5) %>% 
+  kable(caption = "Five observations of the variables used in the model")
+
+```
+
+##  Model specification
+### Fitted model formula
+
+```{r}
+cat(paste("Balance ~", paste(colnames(Credit_numeric)[colnames(Credit_numeric)!="Balance"], collapse = " + ")))
+
+```
+
+## Code to fit the model (function only)
+
+
+```{r}
+
+lm(Balance ~ ., data = Credit_numeric)
+
+
+```
+## Normal Q-Q Plot (standardized residuals)
+
+
+```{r}
+
+ggplot(data.frame(std_res), aes(sample = std_res)) +
+  stat_qq() +
+  stat_qq_line(color = "red") +
+  labs(title = "Normal Q-Q Plot",
+       x = "Theoretical Quantiles",
+       y = "Standardized Residuals")+
+  theme_minimal()
+
+```
+
+
+

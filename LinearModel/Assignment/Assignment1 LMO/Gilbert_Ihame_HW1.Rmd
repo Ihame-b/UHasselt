@@ -1,0 +1,308 @@
+---
+title: 'Linear Models: Homework 1'
+author: "Gilbert Ihame"
+date: "2025-2026"
+output:
+  pdf_document:
+    latex_engine: xelatex
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+Note: although this is a markdown file, we aks you two defer the R code to the appendix at the end of this document, so that the to-the-point answers of the questions are not interupted with R output. 
+
+# Answers to the questions
+
+## Question 1.1
+
+Concise, to-the-point answer to question 1.1
+
+answer :
+
+The concentration coefficient in the linear model output (-0.4543) indicates that for every 1 unit increase in ADDF19 concentration, the mean IgG1 blood level is estimated to decrease by 0.4543 mg/l. The fitted linear model is: IgG1 = 2.9867 - 0.4543*concentration. This suggests a negative relationship between drug dose and IgG1 concentration.
+
+## Question 1.2
+
+Concise, to-the-point answer to question 1.2
+
+answer:
+
+The estimated slope is given by:
+
+\[
+\hat{\beta}_1 = -0.4543
+\]
+
+This means that for every increase of \(1\, \mu g\) in the concentration of ADDF19, the mean IgG1 level is expected to decrease by approximately \(0.45\, \text{mg/l}\).
+
+The 95\% confidence interval for \(\beta_1\) is:
+
+\[
+\hat{\beta}_1 \pm t_{0.975, 16} \times SE(\hat{\beta}_1)
+\]
+
+\[
+= -0.4543 \pm 2.12 \times 0.2146 = (-0.909,\ 0.0006)
+\]
+
+The 95% confidence interval for the effect of ADDF19 concentration is approximately [-0.9093, 0.0007]. This means we are 95% confident that the true effect of a 1 µg increase in ADDF19 concentration on mean IgG1 blood levels lies between a decrease of 0.9093 mg/l and an increase of 0.0007 mg/l. The fact that this interval just barely includes zero suggests that the effect might not be statistically significant at the 5% level.
+
+
+## Question 1.3
+
+Concise, to-the-point answer to question 1.3
+
+answer:
+
+Hypothesis Testing for the Slope (\( \beta_1 \))
+
+\[
+H_0: \beta_1 = 0 \quad \text{(no effect)}
+\]
+\[
+H_1: \beta_1 \neq 0 \quad \text{(effect exists)}
+\]
+
+From the regression output:
+\[
+t = -2.118, \quad p\text{-value} = 0.0502
+\]
+
+At a significance level of \( \alpha = 0.05 \):
+
+Since \( p = 0.0502 > 0.05 \), we **fail to reject** \( H_0 \).
+
+At the 5% significance level, the p-value for the slope (𝑝=0.0502) is slightly greater than 0.05, so we fail to reject the null hypothesis (𝐻0:𝛽1=H0). This means there is no statistically significant effect of ADDF19 concentration on IgG1 blood levels. However, because the p-value is very close to 0.05, it suggests a possible weak negative trend, indicating that higher concentrations of ADDF19 might slightly reduce IgG1 levels, though this effect is not strong enough to be considered significant with the current data.
+
+## Question 1.4
+
+Concise, to-the-point answer to question 1.4
+
+answer:
+
+The necessary assumptions.
+
+Linearity:
+
+The residuals versus fitted values plot showed a random scatter around zero, indicating a linear relationship between ADDF19 concentration and IgG1 levels.
+
+Independence:
+
+Each observation corresponds to a different mouse, so independence of observations is likely satisfied.
+
+Normality of Residuals:
+The Q–Q plot of residuals showed that most points lie close to the diagonal line, and the Shapiro–Wilk test did not indicate significant deviation from normality. Hence, the residuals are approximately normally distributed.
+
+Homoscedasticity (Constant Variance):
+
+The residuals displayed a consistent spread across all fitted values, suggesting that the variance is constant.
+
+Executive Summary for the Biologist
+
+While a decreasing trend in IgG1 levels with increasing ADDF19 concentration was observed, this study did not find a statistically significant effect at the 5% significance level. The results are borderline, prompting further investigation. It is recommended to perform additional diagnostic checks on the model assumptions and potentially consider a study with a larger sample size to increase the power to detect smaller effects if they exist.
+
+## Question 2
+
+Concise, to-the-point answer to question 2
+
+answer:
+
+In this simulation study, we assessed the statistical power of the two-sided test for the slope 
+B1 in a simple linear regression model of IgG1 on ADDF19 concentration. The null hypothesis 
+H0 assumes that B1 equal to 0 (no effect), while the alternative H1 assumes B1 different to 0. Using the parameter estimates obtained from Question 1 (B0 = 2.9867, B1 = −0.4543, and residual standard deviation = 0.4488), we simulated datasets for various sample sizes, specifically 2, 3, 5, 10, and 20 mice per concentration level. For each simulated dataset, we fitted a linear regression model and recorded whether the p-value for the slope was less than the significance level = 0.05, indicating rejection of H0.
+
+To estimate the power for each sample size, the simulation was repeated 2,000 times, and the proportion of times the null hypothesis was rejected was calculated. This proportion represents the estimated power, which is the probability of correctly detecting a true negative slope of −0.4543. Smaller sample sizes (2–3 mice per concentration) yielded low to moderate power, meaning a substantial chance of failing to detect the true effect. As the number of mice per concentration increased, the standard error of the slope decreased, resulting in higher power. For example, with 5 mice per concentration, the estimated power was around 76%, while with 10 or 20 mice, power approached 97–100%.
+
+From this simulation study, we learn that sample size has a strong influence on the ability to detect the true effect of ADDF19 concentration on IgG1 levels. Small sample sizes provide low power, making it difficult to reject the null even when a true effect exists. Medium sample sizes provide acceptable power, while large sample sizes ensure a high probability of detecting the effect. Therefore, to achieve reliable results in future experiments, using at least 5–10 mice per concentration is recommended. The plot of power versus sample size visually illustrates this trend, showing a steep increase in power with increasing sample size, which is a classic pattern observed in power analyses.
+\newpage
+
+# Appendix with R code
+
+
+
+## Question 1
+
+```{r}
+# Change the path to the data file in the following line
+#load(file="~/dropbox/education/LIMO/homeworks/2526/HW1/mice.RData")
+load(file="C:/Users/fihirwe/Desktop/UH/LinearModel/Assignment/Assignment1 LMO/mice.RData")
+str(mice)
+
+plot(mice$concentration,mice$IgG1)
+
+# answer of 1.1
+
+lm_model <- lm(IgG1 ~ concentration, data = mice)
+summary(lm_model)
+
+
+# Optional: Display regression coefficients only
+coef(lm_model)
+
+# answer of 1.2
+
+# Given values from the regression output
+beta1 <- -0.4543       # estimated slope
+SE_beta1 <- 0.2146     # standard error of the slope
+df <- 16               # degrees of freedom
+
+# Compute the critical t-value for 95% confidence
+t_crit <- qt(0.975, df)
+
+# Compute the confidence interval limits
+lower_CI <- beta1 - t_crit * SE_beta1
+upper_CI <- beta1 + t_crit * SE_beta1
+
+# Display results
+t_crit
+lower_CI
+upper_CI
+
+cat("95% Confidence Interval for β1: (", round(lower_CI, 3), ",", round(upper_CI, 3), ")\n")
+
+# answer of 1.3
+
+# Fit the linear regression model
+lm_model <- lm(IgG1 ~ concentration, data = mice)
+
+# Display the full summary (includes t-value, p-value, etc.)
+summary(lm_model)
+
+# Extract test statistics for the slope
+t_value <- summary(lm_model)$coefficients[2, "t value"]
+p_value <- summary(lm_model)$coefficients[2, "Pr(>|t|)"]
+beta1_est <- summary(lm_model)$coefficients[2, "Estimate"]
+
+# Set significance level
+alpha <- 0.05
+
+# Print results
+cat("Hypothesis Test for the Slope (β₁):\n")
+cat("H₀: β₁ = 0  (no effect)\n")
+cat("H₁: β₁ ≠ 0  (effect exists)\n\n")
+
+cat("Estimated β₁:", round(beta1_est, 4), "\n")
+cat("t =", round(t_value, 3), "\n")
+cat("p-value =", round(p_value, 4), "\n\n")
+
+# Decision rule
+if (p_value < alpha) {
+  cat("Conclusion: Reject H₀. There is a significant effect of ADDF19 concentration on IgG1 levels.\n")
+} else {
+  cat("Conclusion: Fail to reject H₀. No statistically significant effect of ADDF19 concentration on IgG1 levels at the 5% level.\n")
+  
+  if (abs(p_value - alpha) < 0.01) {
+    cat("Note: The p-value is borderline (≈ 0.05), suggesting a possible weak negative trend that may become significant with a larger sample size.\n")
+  }
+}
+
+
+# answer of 1.4
+
+# Assuming the dataset is already loaded as 'mice' and the model is:
+model <- lm(IgG1 ~ concentration, data = mice)
+
+# --- 1. Linearity and Homoscedasticity ---
+# Residuals vs Fitted plot
+plot(model$fitted.values, resid(model),
+     main = "Residuals vs Fitted Values",
+     xlab = "Fitted Values",
+     ylab = "Residuals",
+     pch = 19, col = "blue")
+abline(h = 0, col = "red", lwd = 2)
+
+# --- 2. Normality of Residuals ---
+# Q-Q plot for residuals
+qqnorm(resid(model), main = "Normal Q-Q Plot of Residuals")
+qqline(resid(model), col = "red", lwd = 2)
+
+# Shapiro–Wilk test for normality
+shapiro.test(resid(model))
+
+# --- 3. Independence ---
+# Plot residuals in order of data collection (if data were collected sequentially)
+plot(resid(model), type = "b", col = "darkgreen", pch = 19,
+     main = "Residuals (Checking for Independence)",
+     xlab = "Observation Order",
+     ylab = "Residuals")
+abline(h = 0, col = "red", lwd = 2)
+
+# --- 4. Optional: Full diagnostic plots ---
+par(mfrow = c(2, 2))
+plot(model)
+par(mfrow = c(1, 1))
+
+```
+
+
+## Question 2
+
+# answer of 2
+```{r}
+
+# Load required package
+library(ggplot2)
+
+set.seed(123)  # for reproducibility
+
+# Given parameter estimates from Question 1
+beta0 <- 2.9867      # intercept
+beta1 <- -0.4543     # slope (true effect)
+sigma <- 0.4488      # residual standard deviation
+alpha <- 0.05        # significance level
+concentrations <- c(0.5, 0.75, 1, 1.25, 1.5, 2)  # ADDF19 doses
+
+# Function to run one simulated experiment
+simulate_once <- function(n_per_conc) {
+  conc <- rep(concentrations, each = n_per_conc)
+  IgG1 <- unlist(lapply(concentrations, function(x) {
+    rnorm(n_per_conc, mean = beta0 + beta1 * x, sd = sigma)
+  }))
+  
+  # Fit linear model and get p-value for slope
+  fit <- lm(IgG1 ~ conc)
+  p_value <- summary(fit)$coefficients[2, "Pr(>|t|)"]
+  
+  # Return TRUE if p < alpha (reject H0)
+  return(p_value < alpha)
+}
+
+# Function to estimate power for a given sample size
+estimate_power <- function(n_per_conc, n_sim = 2000) {
+  results <- replicate(n_sim, simulate_once(n_per_conc))
+  mean(results)  # estimated power = proportion of rejections
+}
+
+# Vector of sample sizes (number of mice per concentration)
+sample_sizes <- c(2, 3, 5, 10, 20)
+
+# Estimate power for each sample size
+power_estimates <- sapply(sample_sizes, estimate_power)
+
+# Create results table
+power_df <- data.frame(
+  Mice_per_Concentration = sample_sizes,
+  Power = power_estimates
+)
+
+# Display results
+print(power_df)
+
+# Plot power vs sample size
+ggplot(power_df, aes(x = Mice_per_Concentration, y = Power)) +
+  geom_line(color = "blue", size = 1.2) +
+  geom_point(size = 3, color = "red") +
+  scale_x_continuous(breaks = sample_sizes) +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(
+    title = "Power of Two-Sided Test for β1 as a Function of Sample Size",
+    x = "Number of Mice per Concentration",
+    y = "Estimated Power (Probability of Rejecting Ho)"
+  ) +
+  theme_minimal(base_size = 14)
+
+```
+
+

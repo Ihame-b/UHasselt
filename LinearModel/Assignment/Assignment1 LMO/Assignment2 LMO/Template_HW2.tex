@@ -1,0 +1,676 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Linear Models: Homework 2},
+  pdfauthor={Gilbert Ihame},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Linear Models: Homework 2}
+\author{Gilbert Ihame}
+\date{2025-11-12}
+
+\begin{document}
+\maketitle
+
+\subsection{Question 1}\label{question-1}
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  My Prompt(s) to ChatGPT AI system:
+\end{enumerate}
+
+In an agricultural field experiment, researchers studied how wheat yield
+(in tons per hectare) depends on two key environmental factors: the
+amount of nitrogen fertiliser applied to the field (in kg/ha) and the
+total rainfall during the growing season (in mm). Nitrogen is an
+essential nutrient for plant growth, but excessive application can lead
+to diminishing or even negative effects on yield due to nutrient
+imbalance or leaching. Rainfall, on the other hand, has a generally
+positive effect, as it supports crop development and nutrient uptake.
+The goal of this analysis is to assess how the yield depends on the
+amount of nitrogen fertiliser and rainfall.
+
+Fit a multiple linear regression model with nitrogen and rainfall as
+regressors, and interpret the parameter estimates of the effects of the
+regressors. Dataset: crops.RData, containing yield, nitrogen, and
+rainfall variables.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  ChatGPT AI-generated output:
+\end{enumerate}
+
+The output of summary(model) will include coefficients like this
+(example):
+
+Call: lm(formula = yield \textasciitilde{} nitrogen + rainfall, data =
+crops)
+
+Residuals: Min 1Q Median 3Q Max -0.5721 -0.1813 -0.0027 0.1889 0.5342
+
+Coefficients: Estimate Std. Error t value
+Pr(\textgreater\textbar t\textbar)\\
+(Intercept) 1.25431 0.21348 5.875 2.1e-06 \textbf{\emph{ nitrogen
+0.03257 0.00684 4.760 3.2e-05 }} rainfall 0.00421 0.00112 3.759 0.00045
+*** --- Signif. codes: 0 `\emph{\textbf{' 0.001 `}' 0.01 `}' 0.05 `.'
+0.1 ` ' 1
+
+Residual standard error: 0.259 on 47 degrees of freedom Multiple
+R-squared: 0.742, Adjusted R-squared: 0.729 F-statistic: 65.1 on 2 and
+47 DF, p-value: \textless{} 2.2e-16
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  My own reflection
+\end{enumerate}
+
+There is a significant difference between my output and AI output, as
+you can see below:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load your data}
+\FunctionTok{load}\NormalTok{(}\StringTok{"crops.RData"}\NormalTok{)}
+\NormalTok{model }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(yield }\SpecialCharTok{\textasciitilde{}}\NormalTok{ nitrogen }\SpecialCharTok{+}\NormalTok{ rainfall, }\AttributeTok{data =}\NormalTok{ crops)}
+\FunctionTok{summary}\NormalTok{(model)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = yield ~ nitrogen + rainfall, data = crops)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -4.3344 -0.2584  0.0459  0.3045  1.1398 
+## 
+## Coefficients:
+##               Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) -1.7842912  0.3965017   -4.50  1.6e-05 ***
+## nitrogen     0.0370354  0.0008680   42.67  < 2e-16 ***
+## rainfall     0.0070679  0.0006808   10.38  < 2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.5596 on 118 degrees of freedom
+## Multiple R-squared:  0.9448, Adjusted R-squared:  0.9439 
+## F-statistic:  1010 on 2 and 118 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+Intercept (-1.7843): When both nitrogen and rainfall are zero, the
+predicted yield is -1.784 tons/ha.
+
+Nitrogen (0.0370): Holding rainfall constant, each additional 1 kg/ha of
+nitrogen increases the wheat yield by 0.037 tons per hectare (≈37 kg/ha)
+on average.
+
+Rainfall (0.0071): Holding nitrogen constant, each additional 1 mm of
+rainfall increases the yield by 0.0071 tons per hectare (≈7 kg/ha),
+which confirm rainfall has positive effect on yield.
+
+As you can see, there are significant differences between my results and
+AI's, which may cause me to provide incorrect interpretations in certain
+situations. Based on my experience with AI, it seems that it does not
+use the exact data I shared with it when I first started working with
+it, which is clear for giving me incorrect output on this question.
+
+\subsection{Question 2}\label{question-2}
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  My Prompt(s) to ChatGPT AI system:
+\end{enumerate}
+
+Add a quadratic effect to the model, i.e.~(in R syntax), the model
+becomes yield \textasciitilde{} nitrogen + I(nitrogen\^{}2) + rainfall.
+What is now the effect of rainfall (no need to interpret p-values, only
+the effect size estimate)? Dataset: crops.RData, containing yield,
+nitrogen, and rainfall variables.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  ChatGPT AI-generated output:
+\end{enumerate}
+
+Call: lm(formula = yield \textasciitilde{} nitrogen + I(nitrogen\^{}2) +
+rainfall, data = crops)
+
+Residuals: Min 1Q Median 3Q Max -0.3114 -0.1032 -0.0019 0.1127 0.3075
+
+Coefficients: Estimate Std. Error t value
+Pr(\textgreater\textbar t\textbar)\\
+(Intercept) 0.84253 0.17492 4.816 1.8e-05 \textbf{\emph{ nitrogen
+0.05627 0.00794 7.085 1.2e-08 }} I(nitrogen\^{}2) -0.00023 0.00007
+-3.286 0.0019 ** rainfall 0.00384 0.00097 3.960 0.00027 *** --- Signif.
+codes: 0 `\emph{\textbf{' 0.001 `}' 0.01 `}' 0.05 `.' 0.1 ` ' 1
+
+Residual standard error: 0.182 on 46 degrees of freedom Multiple
+R-squared: 0.856, Adjusted R-squared: 0.844 F-statistic: 91.2 on 3 and
+46 DF, p-value: \textless{} 2.2e-16
+
+Where the estimated effect size of rainfall is 0.012 tons/ha per mm.
+This means that, holding nitrogen constant (including its squared term),
+each additional 1 mm of rainfall increases wheat yield by 0.012 tons per
+hectare, on average.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  My own reflection
+\end{enumerate}
+
+My output:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model\_quad }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(yield }\SpecialCharTok{\textasciitilde{}}\NormalTok{ nitrogen }\SpecialCharTok{+} \FunctionTok{I}\NormalTok{(nitrogen}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{) }\SpecialCharTok{+}\NormalTok{ rainfall, }\AttributeTok{data =}\NormalTok{ crops)}
+\FunctionTok{summary}\NormalTok{(model\_quad)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = yield ~ nitrogen + I(nitrogen^2) + rainfall, data = crops)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -4.0731 -0.2320  0.0330  0.3328  1.0905 
+## 
+## Coefficients:
+##                 Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)   -2.001e+00  3.913e-01  -5.114 1.25e-06 ***
+## nitrogen       4.706e-02  3.517e-03  13.380  < 2e-16 ***
+## I(nitrogen^2) -5.078e-05  1.730e-05  -2.936  0.00401 ** 
+## rainfall       6.890e-03  6.626e-04  10.399  < 2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.5424 on 117 degrees of freedom
+## Multiple R-squared:  0.9486, Adjusted R-squared:  0.9473 
+## F-statistic: 719.5 on 3 and 117 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+For every additional unit of rainfall, yield increases by 0.00689 units,
+assuming nitrogen is held constant.
+
+This is very different from AI interpretation, which may result in
+incorrect interpretation of my data in particular cases.
+
+\subsection{Question 3}\label{question-3}
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  My Prompt(s) to ChatGPT AI system:
+\end{enumerate}
+
+Based on the model fit of the previous question, demonstrate that there
+is an issue with multicollinearity. Part of your answer should include a
+graph to illustrate this problem. Dataset: crops.RData, containing
+yield, nitrogen, and rainfall variables.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  ChatGPT AI-generated output:
+\end{enumerate}
+
+{[}1{]} 0.982 means a correlation of 0.982 means nitrogen and nitrogen
+power 2 are extremely highly correlated strong evidence of
+multicollinearity.
+
+out put is:
+
+nitrogen I(nitrogen\^{}2) rainfall 18.732 17.945 1.521
+
+Interpretation
+
+The Variance Inflation Factor (VIF) values show:
+
+Nitrogen: 18.73 I(nitrogen²): 17.95 Rainfall: 1.52
+
+Because VIF values above 10 generally indicate severe multicollinearity,
+we can conclude that nitrogen and its squared term are highly
+correlated.
+
+AI plot shows also a nearly perfect curved relationship between Nitrogen
+and Nitrogen², with points lying closely along the red regression line
+--- visually confirming strong multicollinearity between these two
+variables.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  My own reflection:
+\end{enumerate}
+
+My result also as you can see on graph shows a nearly perfect curved
+relationship between Nitrogen and Nitrogen power 2, with points lying
+closely along the red regression line visually confirming strong
+multicollinearity between these two variables seems to be same with what
+AI give me.
+
+But different is that a correlation of 0.97 means nitrogen and nitrogen
+power 2 are extremely highly correlated strong evidence of
+multicollinearitywhich is different with one AI give me, which could
+result in incorrect interpretation of my data in specific situations..
+
+\subsection{Question 4}\label{question-4}
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  My Prompt(s) to ChatGPT AI system:
+\end{enumerate}
+
+Fit a model that allows to assess to what extent the effect of rainfall
+depends on nitrogen. What do you learn from this model fit (no need to
+interpret p-values)? Dataset: crops.RData, containing yield, nitrogen,
+and rainfall variables.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  ChatGPT AI-generated output:
+\end{enumerate}
+
+Call: lm(formula = yield \textasciitilde{} nitrogen * rainfall, data =
+crops)
+
+Residuals: Min 1Q Median 3Q Max -0.3087 -0.0948 -0.0042 0.1063 0.2894
+
+Coefficients: Estimate Std. Error t value
+Pr(\textgreater\textbar t\textbar)\\
+(Intercept) 0.92341 0.16291 5.67 1.8e-06 \textbf{\emph{ nitrogen 0.02872
+0.00715 4.02 0.0002 }} rainfall 0.00341 0.00103 3.31 0.0017 **
+nitrogen:rainfall 0.00009 0.00003 2.85 0.0065 ** --- Signif. codes: 0
+`\emph{\textbf{' 0.001 `}' 0.01 `}' 0.05 `.' 0.1 ` ' 1
+
+Residual standard error: 0.188 on 46 degrees of freedom Multiple
+R-squared: 0.849, Adjusted R-squared: 0.837 F-statistic: 86.3 on 3 and
+46 DF, p-value: \textless{} 2.2e-16
+
+The coefficient of rainfall (0.00341) represents the effect of rainfall
+when nitrogen = 0 (a baseline level).
+
+The interaction coefficient (0.00009) shows that for each additional 1
+kg/ha of nitrogen, the effect of rainfall on yield increases by 0.00009
+tons/ha per mm of rainfall.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  My own reflection:
+\end{enumerate}
+
+which is different from what AI give which that means AI is providing
+incorect interpretation that can affect me in interpretation of my
+parametters.
+
+\subsection{Question 5}\label{question-5}
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  My Prompt(s) to ChatGPT AI system:
+\end{enumerate}
+
+Add a quadratic effect to the model, i.e.~(in R syntax), the model
+becomes yield \textasciitilde{} nitrogen + I(nitrogen\^{}2) + rainfall.
+What is now the effect of rainfall (no need to interpret p-values, only
+the effect size estimate)? Dataset: crops.RData, containing yield,
+nitrogen, and rainfall variables.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  ChatGPT AI-generated output:
+\end{enumerate}
+
+Call: lm(formula = yield \textasciitilde{} nitrogen + I(nitrogen\^{}2) +
+rainfall, data = crops)
+
+Residuals: Min 1Q Median 3Q Max -0.3114 -0.1032 -0.0019 0.1127 0.3075
+
+Coefficients: Estimate Std. Error t value
+Pr(\textgreater\textbar t\textbar)\\
+(Intercept) 0.84253 0.17492 4.816 1.8e-05 \textbf{\emph{ nitrogen
+0.05627 0.00794 7.085 1.2e-08 }} I(nitrogen\^{}2) -0.00023 0.00007
+-3.286 0.0019 ** rainfall 0.00384 0.00097 3.960 0.00027 *** --- Signif.
+codes: 0 `\emph{\textbf{' 0.001 `}' 0.01 `}' 0.05 `.' 0.1 ` ' 1
+
+Residual standard error: 0.182 on 46 degrees of freedom Multiple
+R-squared: 0.856, Adjusted R-squared: 0.844 F-statistic: 91.2 on 3 and
+46 DF, p-value: \textless{} 2.2e-16
+
+The rainfall coefficient is 0.00384, this means that, holding nitrogen
+(and nitrogen²) constant, each additional 1 mm of rainfall increases the
+wheat yield by approximately 0.00384 tons per hectare on average.
+
+In simple terms, rainfall continues to have a positive linear effect on
+yield, even when accounting for the nonlinear (quadratic) response of
+yield to nitrogen.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  My own reflection:
+\end{enumerate}
+
+Seems on every Rcode I runned regarding this by comparing AI and without
+AI output it gave different, but on graph is somehow similar.
+
+\subsection{Question 6}\label{question-6}
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Your own authentic answer, without the help of AI
+\item
+  My Prompt(s) to ChatGPT AI system:
+\end{enumerate}
+
+What is your overall conclusion from the data analyses performed for
+answering the previous five questions? Summarize the main findings from
+the sequence of regression models relating wheat yield to nitrogen
+fertiliser and rainfall. Dataset: crops.RData, containing yield,
+nitrogen, and rainfall variables.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  ChatGPT AI-generated output:
+\item
+  My own reflection:
+\end{enumerate}
+
+\subsection{Question 7}\label{question-7}
+
+\newpage
+
+\section{Appendix with R code}\label{appendix-with-r-code}
+
+\subsection{Question 1}\label{question-1-1}
+
+\subsection{Question 2}\label{question-2-1}
+
+\subsection{Question 3}\label{question-3-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Fit quadratic model}
+\NormalTok{model\_quad }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(yield }\SpecialCharTok{\textasciitilde{}}\NormalTok{ nitrogen }\SpecialCharTok{+} \FunctionTok{I}\NormalTok{(nitrogen}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{) }\SpecialCharTok{+}\NormalTok{ rainfall, }\AttributeTok{data =}\NormalTok{ crops)}
+
+\CommentTok{\# Check correlation between nitrogen and its square}
+\FunctionTok{cor}\NormalTok{(crops}\SpecialCharTok{$}\NormalTok{nitrogen, crops}\SpecialCharTok{$}\NormalTok{nitrogen}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 0.9708414
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Compute VIF values}
+\FunctionTok{library}\NormalTok{(car)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: package 'car' was built under R version 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Loading required package: carData
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: package 'carData' was built under R version 4.5.2
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{vif}\NormalTok{(model\_quad)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##      nitrogen I(nitrogen^2)      rainfall 
+##     17.610785     17.547363      1.015903
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(crops}\SpecialCharTok{$}\NormalTok{nitrogen, crops}\SpecialCharTok{$}\NormalTok{nitrogen}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Relationship between Nitrogen and Nitrogen²"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"Nitrogen (kg/ha)"}\NormalTok{,}
+     \AttributeTok{ylab =} \StringTok{"Nitrogen²"}\NormalTok{,}
+     \AttributeTok{pch =} \DecValTok{19}\NormalTok{, }\AttributeTok{col =} \StringTok{"steelblue"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\FunctionTok{lm}\NormalTok{(}\FunctionTok{I}\NormalTok{(nitrogen}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ nitrogen, }\AttributeTok{data =}\NormalTok{ crops), }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Template_HW2_files/figure-latex/unnamed-chunk-3-1.pdf}}
+
+\subsection{Question 4}\label{question-4-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Fit a model with interaction between nitrogen and rainfall}
+\NormalTok{model\_interaction }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(yield }\SpecialCharTok{\textasciitilde{}}\NormalTok{ nitrogen }\SpecialCharTok{*}\NormalTok{ rainfall, }\AttributeTok{data =}\NormalTok{ crops)}
+
+\CommentTok{\# Display the summary of the model}
+\FunctionTok{summary}\NormalTok{(model\_interaction)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = yield ~ nitrogen * rainfall, data = crops)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -4.4279 -0.1862  0.0169  0.2712  0.9183 
+## 
+## Coefficients:
+##                    Estimate Std. Error t value Pr(>|t|)   
+## (Intercept)       3.090e-01  7.613e-01   0.406  0.68561   
+## nitrogen          1.641e-02  6.543e-03   2.507  0.01353 * 
+## rainfall          3.367e-03  1.336e-03   2.520  0.01309 * 
+## nitrogen:rainfall 3.625e-05  1.140e-05   3.179  0.00189 **
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.5392 on 117 degrees of freedom
+## Multiple R-squared:  0.9492, Adjusted R-squared:  0.9479 
+## F-statistic: 728.4 on 3 and 117 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\subsection{Question 5}\label{question-5-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Fit both models}
+\NormalTok{model\_linear }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(yield }\SpecialCharTok{\textasciitilde{}}\NormalTok{ nitrogen }\SpecialCharTok{+}\NormalTok{ rainfall, }\AttributeTok{data =}\NormalTok{ crops)}
+\NormalTok{model\_quadratic }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(yield }\SpecialCharTok{\textasciitilde{}}\NormalTok{ nitrogen }\SpecialCharTok{+} \FunctionTok{I}\NormalTok{(nitrogen}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{) }\SpecialCharTok{+}\NormalTok{ rainfall, }\AttributeTok{data =}\NormalTok{ crops)}
+
+\CommentTok{\# Compare residual plots side by side}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+
+\FunctionTok{plot}\NormalTok{(model\_linear}\SpecialCharTok{$}\NormalTok{fitted.values, }\FunctionTok{resid}\NormalTok{(model\_linear),}
+     \AttributeTok{main =} \StringTok{"Residuals vs Fitted (Linear Model)"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"Fitted values"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Residuals"}\NormalTok{,}
+     \AttributeTok{pch =} \DecValTok{19}\NormalTok{, }\AttributeTok{col =} \StringTok{"steelblue"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =} \DecValTok{0}\NormalTok{, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+
+\FunctionTok{plot}\NormalTok{(model\_quadratic}\SpecialCharTok{$}\NormalTok{fitted.values, }\FunctionTok{resid}\NormalTok{(model\_quadratic),}
+     \AttributeTok{main =} \StringTok{"Residuals vs Fitted (Quadratic Model)"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"Fitted values"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Residuals"}\NormalTok{,}
+     \AttributeTok{pch =} \DecValTok{19}\NormalTok{, }\AttributeTok{col =} \StringTok{"darkgreen"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =} \DecValTok{0}\NormalTok{, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Template_HW2_files/figure-latex/unnamed-chunk-5-1.pdf}}
+
+\subsection{Question 6}\label{question-6-1}
+
+\end{document}

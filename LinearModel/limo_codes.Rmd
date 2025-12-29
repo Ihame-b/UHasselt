@@ -1,0 +1,138 @@
+
+---
+title: "Limo Codes"
+output:
+  pdf_document:
+    latex_engine: xelatex
+  word_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r}
+Galton <- read.delim("C:/Users/fihirwe/Downloads/galton.tab", stringsAsFactors=TRUE)
+head(Galton)
+```
+
+```{r}
+library(dplyr)
+
+Galton.sons<-Galton %>%
+  filter(gender=="M") %>%
+  group_by(family) %>%
+  slice(1) %>%
+  ungroup %>%
+  mutate(father.cm=father*2.54,
+         son.cm=height*2.54) %>%
+  select(father.cm, son.cm)
+glimpse(Galton.sons)
+```
+```{r}
+library(ggplot2)
+ggplot(Galton.sons,
+       aes(x=father.cm, y=son.cm)) +
+  geom_point(color="blue") +
+  xlab("length of father (cm)") + 
+  ylab("length of son (cm)") +
+  theme(axis.title=element_text(size=15), axis.text = element_text(size=15))
+```
+
+```{r}
+library(ggplot2)
+
+
+Galton.sons %>%
+  filter(father.cm==172.72) %>%
+  ggplot(aes(x=father.cm,y=son.cm)) +
+  geom_boxplot() +
+  geom_jitter(position = position_jitter(0.2)) +
+  ylab("length of son (cm)") +
+  theme(axis.title=element_text(size=15), axis.text = element_text(size=15),
+        axis.title.x=element_blank(),axis.text.x=element_blank())
+```
+
+#Interpretation v similation 2.1
+
+```{r}
+set.seed(724245)
+x<-c(165,170,175,180,185) # five father's heights
+x
+
+eps<-rnorm(5,sd=5) # random sample of 5 error terms
+eps
+
+y<-90+0.5*x+eps
+y
+
+plot(x,y,cex.axis=1.5,cex.lab=1.5)
+abline(c(90,0.5),col=2)
+
+```
+```{r}
+set.seed(254111)
+N<-100 # number of repeated experiments
+x<-c(165,170,175,180,185) # five father's heights
+y<-90+0.5*x+rnorm(5,sd=5) # random sample of 5 outcomes
+plot(x,y,cex.axis=1.5,cex.lab=1.5, ylim=c(160,195))
+abline(c(90,0.5),col=2)
+
+Data<-data.frame(experiment=1,x=x,y=y)
+
+for(experiment in 2:N) {
+    y<-90+0.5*x+rnorm(5,sd=5) # random sample of 5 outcomes
+    points(x,y,col=experiment)
+    Data<-rbind(Data,cbind(experiment,x,y))
+}
+```
+
+```{r}
+par(mfrow=c(2,3))
+for(i in 1:5) {
+  y<-Data$y[Data$x==x[i]]
+  hist(y,main=paste("x=",x[i]),xlab="y")
+  abline(v=90+0.5*x[i],col=2,lwd=2)
+  abline(v=mean(y),col=4,lty=2,lwd=2)
+}
+par(mfrow=c(1,1))
+```
+```{r}
+Results<-data.frame(x=NA,EmpMean=NA,ExpectedValue=NA,
+                    EmpVariance=NA,Variance=NA)
+for(i in 1:5) {
+  y<-Data$y[Data$x==x[i]]
+  Results[i,]<-c(x[i],round(mean(y),2),90+0.5*x[i],
+                    round(var(y),2),25)
+}
+Results
+```
+
+#Least squares estimators
+
+#exercise1
+```{r}
+library(ggplot2)
+BloodPressure <- read.delim("C:/Users/fihirwe/Desktop/UH/LinearModel/Assignment/Assignment1 LMO/BloodPressure.RData",stringsAsFactors=TRUE)
+head(BloodPressure)
+
+names(BloodPressure)
+str(BloodPressure)
+m <- lm(reduction ~ dose, data = BloodPressure)
+summary(m)
+
+ggplot(BloodPressure, aes(x = dose, y = reduction)) +
+  geom_point(color = "blue", size = 3) +
+  geom_smooth(method = "lm", se = FALSE, color = "black") +
+  xlab("Arginine dose (mg/day)") +
+  ylab("Blood pressure reduction (mmHg)") +
+  theme_minimal(base_size = 15)
+
+
+```
+
+
+
+
+

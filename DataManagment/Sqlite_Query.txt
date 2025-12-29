@@ -1,0 +1,88 @@
+Data managerment exercis on Sqlite
+
+Select:
+##########
+
+“return the tuple for Student number 42785”
+σ studnr=42785 (Student)
+• “list all Student tuples with a value for year
+greater than 2000”
+σ year>2000 (Student)
+• “list all persons with a BMI under 25”
+σ mass/(height*height)<25 (Person)
+
+DBMS Query:
+• in SQL:
+select * from Student where studnr=42785
+
+Use of and, like:
+• in SQL:
+select * from Person where name like ‘Tru%’ and town=‘Hasselt’
+
+
+Projection:
+###########
+
+"Select only name and address
+of this student where Student number is 42785"
+π name,address ( σ studnr=42785(Student) )
+
+• in SQL:
+select name,address from Student where studnr=42785
+
+
+Join:
+#####
+
+π ctitle ( σ name=‘Jones’(Teaches ⋈ Courses ⋈ Professor) )
+
+• in SQL:
+select ctitle from Teaches natural join Courses natural join Professor where name=‘Jones’
+
+
+Renaming:
+#########
+
+“List all paternal grandfathers and their
+grandchildren”
+
+π R1.father,R2.child ( σ R1.child=R2.father(ρR1(R) x ρR2(R)) )
+• in SQL:
+select R1.father, R2.child from R as R1, R as R2 where R1.child=R2.father
+
+eg2:  “list all paternal grandfathers and their grandchildren”
+
+π father,child ( (ρchild/son(R) ⋈ ρfather/son(R)) )
+• in SQL:
+select father, child from (select father, child as son from R) natural join (select father as son, child
+from R)
+
+
+Union:
+######
+
+select item from R1 where weight<100 
+union
+select item from R2 where weight>200
+
+Difference:
+###########
+
+“List (employee numbers of) professors who do
+not teach any course”
+π empnr(Professor) ∖ π empnr(Teaches)
+
+• in SQL:
+select empnr from Professor
+except
+select empnr from Teaches
+
+Or:
+select empnr from Professor
+where empnr not in
+(select empnr from Teaches)
+
+
+
+
+

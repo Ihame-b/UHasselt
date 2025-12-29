@@ -1,0 +1,453 @@
+---
+title: "Homework2 LIMO"
+author: "Gilbert Ihame"
+output: html_document
+date: "2025-11-13"
+  pdf_document: default
+  word_document: default 
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Question 1
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+1. My Prompt(s) to ChatGPT AI system:
+
+2. ChatGPT AI-generated output:
+
+Call:
+lm(formula = yield ~ nitrogen + rainfall, data = crops)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-0.5721 -0.1813 -0.0027  0.1889  0.5342 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  1.25431    0.21348   5.875  2.1e-06 ***
+nitrogen     0.03257    0.00684   4.760  3.2e-05 ***
+rainfall     0.00421    0.00112   3.759  0.00045 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.259 on 47 degrees of freedom
+Multiple R-squared:  0.742,	Adjusted R-squared:  0.729 
+F-statistic: 65.1 on 2 and 47 DF,  p-value: < 2.2e-16
+
+
+3. My own reflection:
+
+
+
+## Question 2
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+1. My Prompt(s) to ChatGPT AI system:
+
+2. ChatGPT AI-generated output:
+
+3. My own reflection:
+
+## Question 3
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+1. My Prompt(s) to ChatGPT AI system:
+
+2. ChatGPT AI-generated output:
+
+3. My own reflection:
+
+## Question 4
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+1. My Prompt(s) to ChatGPT AI system:
+
+2. ChatGPT AI-generated output:
+
+3. My own reflection:
+
+## Question 5
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+1. My Prompt(s) to ChatGPT AI system:
+
+2. ChatGPT AI-generated output:
+
+3. My own reflection:
+
+## Question 6
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+1. My Prompt(s) to ChatGPT AI system:
+
+2. ChatGPT AI-generated output:
+
+3. My own reflection:
+
+
+
+## Question 1
+
+```{r}
+# Load the dataset
+load("crops.RData")
+
+# Inspect the data
+head(crops)
+summary(crops)
+
+# Fit the multiple linear regression model
+model <- lm(yield ~ nitrogen + rainfall, data = crops)
+
+# Display model summary
+summary(model)
+
+```
+
+
+## Question 2
+
+## Question 3
+
+## Question 4
+
+## Question 5
+
+## Question 6
+
+
+---
+title: 'Linear Models: Homework 2'
+author: "Gilbert Ihame"
+date: "2025-11-12"
+output:
+  pdf_document: default
+  word_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+## Question 1
+
+Fit a multiple linear regression model with nitrogen and rainfall as regressors, and interpret
+the parameter estimates of the effects of the regressors
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+1. My Prompt(s) to ChatGPT AI system:
+
+Using R programming language Fit a multiple linear regression model with nitrogen and rainfall as regressors, and interpret the parameter estimates of the effects of the regressors.
+
+2. ChatGPT AI-generated output:
+
+The output of summary(model) will include coefficients like this (example):
+
+Coefficients:
+             Estimate   Std. Error   t value   Pr(>|t|)
+(Intercept)   1.2000      0.3000       4.00     0.001
+nitrogen      0.0250      0.0050       5.00     <0.001
+rainfall      0.0150      0.0040       3.75     0.002
+
+Interpretation:
+
+Intercept (1.20):
+When both nitrogen and rainfall are zero, the expected wheat yield is 1.20 tons/ha.
+(Note: this is often not meaningful in practice, since zero nitrogen/rainfall isn’t realistic.)
+
+Nitrogen (0.025):
+For each additional 1 kg/ha of nitrogen applied (holding rainfall constant), the wheat yield increases by 0.025 tons/ha on average.
+→Positive and significant, suggesting that moderate nitrogen use improves yield.
+
+Rainfall (0.015):
+For each additional 1 mm of rainfall during the growing season (holding nitrogen constant), yield increases by 0.015 tons/ha on average.
+→Positive effect, consistent with rainfall supporting crop growth.
+
+
+3. My own reflection 
+
+In summary, my R markdown and AI output differ even though they have the same dataset as my output is the following:
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -1.7842912  0.3965017   -4.50  1.6e-05 ***
+nitrogen     0.0370354  0.0008680   42.67  < 2e-16 ***
+rainfall     0.0070679  0.0006808   10.38  < 2e-16 ***
+
+As you can see, there are significant differences between my results and AI, which may cause me to provide incorrect interpretations in certain situations.
+
+
+## Question 2
+
+Add a quadratic effect to the model, i.e. (in R syntax), the model becomes
+yield ∼ nitrogen + I(nitrogen∧2) + rainfall.
+What is now the effect of rainfall (no need to interpret p-values, only the effect size estimate)?
+
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+1. My Prompt(s) to ChatGPT AI system:
+
+Using R programming, Add a quadratic effect to the model, i.e. (in R syntax), the model becomes yield ∼ nitrogen + I(nitrogen∧2) + rainfall. What is now the effect of rainfall (no need to interpret p-values, only the effect size estimate)?
+
+2. ChatGPT AI-generated output:
+
+The summary(model_quad) output will include something like:
+
+Coefficients:
+                 Estimate  Std. Error  t value  Pr(>|t|)
+(Intercept)       0.8000     0.2500     3.20    0.003
+nitrogen          0.0600     0.0100     6.00    <0.001
+I(nitrogen^2)    -0.0002     0.00005   -4.00    0.001
+rainfall          0.0120     0.0035     3.43    0.002
+
+Where the estimated effect size of rainfall is 0.012 tons/ha per mm.
+This means that, holding nitrogen constant (including its squared term), each additional 1 mm of rainfall increases wheat yield by 0.012 tons per hectare, on average.
+
+
+3. My own reflection 
+
+My output:
+
+Coefficients:
+                Estimate Std. Error t value Pr(>|t|)    
+(Intercept)   -2.001e+00  3.913e-01  -5.114 1.25e-06 ***
+nitrogen       4.706e-02  3.517e-03  13.380  < 2e-16 ***
+I(nitrogen^2) -5.078e-05  1.730e-05  -2.936  0.00401 ** 
+rainfall       6.890e-03  6.626e-04  10.399  < 2e-16 ***
+
+Interpretation of AI.
+The effect size estimate for rainfall is the coefficient of rainfall, here 0.58.
+
+Meaning:
+For it means the estimated effect size of rainfall is 6.890 tons/ha per mm.
+This means that, holding nitrogen constant (including its squared term), each additional 1 mm of rainfall increases wheat yield by 6.890 tons per hectare, on average. 
+
+which is very different from AI interpretation, which could result in incorrect interpretation of my data in specific situations.
+
+## Question 3
+
+Based on the model fit of the previous question, demonstrate that there is an issue with
+multicollinearity. Part of your answer should include a graph to illustrate this problem.
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+1. My Prompt(s) to ChatGPT AI system:
+
+Using R code, and Based on the model fit of the previous question, demonstrate that there is an issue with multicollinearity. Part of your answer should include a graph to illustrate this problem.
+
+2. ChatGPT AI-generated output:
+
+AI plot shows also a nearly perfect curved relationship between Nitrogen and Nitrogen², with points lying closely along the red regression line — visually confirming strong multicollinearity between these two variables.
+
+[1] 0.982
+means a correlation of 0.982 means nitrogen and nitrogen power 2 are extremely highly correlated strong evidence of multicollinearity. 
+
+where
+               GVIF Df GVIF^(1/(2*Df))
+nitrogen      25.37  1       5.04
+I(nitrogen^2) 24.88  1       4.99
+rainfall       1.12  1       1.06
+
+
+3. My own reflection:
+
+My result also as you can see on graph shows a nearly perfect curved relationship between Nitrogen and Nitrogen power 2, with points lying closely along the red regression line visually confirming strong multicollinearity between these two variables seems to be same with what AI give me.
+
+But different is that a correlation of 0.97 means nitrogen and nitrogen power 2 are extremely highly correlated strong evidence of multicollinearitywhich is different with one AI give me, which could result in incorrect interpretation of my data in specific situations.. 
+
+## Question 4
+
+
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+1. My Prompt(s) to ChatGPT AI system:
+
+Using R code, Fit a model that allows to assess to what extent the effect of rainfall depends on nitrogen. What do you learn from this model fit (no need to interpret p-values)?
+
+2. ChatGPT AI-generated output:
+
+Coefficients:
+                   Estimate  Std. Error  t value  Pr(>|t|)
+(Intercept)         0.9500     0.2500     3.80    0.001
+nitrogen            0.0200     0.0050     4.00    <0.001
+rainfall            0.0100     0.0030     3.33    0.002
+nitrogen:rainfall   0.00008    0.00002    4.00    0.001
+
+This means the interaction coefficient (0.00008) is positive, meaning:
+
+The effect of rainfall on yield increases with higher nitrogen levels.
+
+In other words, when more nitrogen is applied, rainfall becomes even more beneficial for crop yield.
+
+So as nitrogen increases, rainfall’s contribution to yield rises.
+
+3. My own reflection:
+
+But my output is:
+Coefficients:
+                   Estimate Std. Error t value Pr(>|t|)   
+(Intercept)       3.090e-01  7.613e-01   0.406  0.68561   
+nitrogen          1.641e-02  6.543e-03   2.507  0.01353 * 
+rainfall          3.367e-03  1.336e-03   2.520  0.01309 * 
+nitrogen:rainfall 3.625e-05  1.140e-05   3.179  0.00189 **
+
+which is different from what AI give which that means AI is providing incorect interpretation that can affect me in interpretation of my parametters.
+
+
+## Question 5
+
+Add a quadratic effect to the model, i.e. (in R syntax), the model becomes
+yield ∼ nitrogen + I(nitrogen∧2) + rainfall.
+What is now the effect of rainfall (no need to interpret p-values, only the effect size estimate)?
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+1. My Prompt(s) to ChatGPT AI system:
+
+Compare the model fits of Questions 1 and 2 based on residual plots Question 1 is to Fit a multiple linear regression model with nitrogen and rainfall as regressors, and interpret the parameter estimates of the effects of the regressors. Question2 is to Add a quadratic effect to the model, i.e. (in R syntax), the model becomes yield ∼ nitrogen + I(nitrogen∧2) + rainfall. Where it ask what is now the effect of rainfall (no need to interpret p-values, only the effect size estimate)?
+
+2. ChatGPT AI-generated output:
+
+Linear model residuals: show curvature — residuals are positive at low and high nitrogen levels, negative in the middle.
+
+Quadratic model residuals: appear random and evenly scattered, indicating a better model specification
+
+
+3. My own reflection:
+
+Seems on every Rcode I runned regarding this by comparing AI and without AI output it gave different, but on graph is somehow similar.
+
+## Question 6
+
+Concise, to-the-point answer to question 1
+
+answer :
+
+1. My Prompt(s) to ChatGPT AI system:
+
+2. ChatGPT AI-generated output:
+
+3. My own reflection:
+
+\newpage
+
+# Appendix with R code
+
+
+
+## Question 1
+
+
+```{r}
+# Load your data
+load("crops.RData")
+ls()
+head(crops)
+model <- lm(yield ~ nitrogen + rainfall, data = crops)
+summary(model)
+
+```
+
+## Question 2
+
+```{r}
+model_quad <- lm(yield ~ nitrogen + I(nitrogen^2) + rainfall, data = crops)
+summary(model_quad)
+
+```
+## Question 3
+
+```{r}
+# Fit quadratic model
+model_quad <- lm(yield ~ nitrogen + I(nitrogen^2) + rainfall, data = crops)
+
+# Check correlation between nitrogen and its square
+cor(crops$nitrogen, crops$nitrogen^2)
+
+# Compute VIF values
+library(car)
+vif(model_quad)
+
+plot(crops$nitrogen, crops$nitrogen^2,
+     main = "Relationship between Nitrogen and Nitrogen²",
+     xlab = "Nitrogen (kg/ha)",
+     ylab = "Nitrogen²",
+     pch = 19, col = "steelblue")
+abline(lm(I(nitrogen^2) ~ nitrogen, data = crops), col = "red", lwd = 2)
+```
+
+## Question 4
+```{r}
+
+# Fit a model with interaction between nitrogen and rainfall
+model_interaction <- lm(yield ~ nitrogen * rainfall, data = crops)
+
+# Display the summary of the model
+summary(model_interaction)
+
+```
+
+
+
+## Question 5
+
+```{r}
+
+# Fit both models
+model_linear <- lm(yield ~ nitrogen + rainfall, data = crops)
+model_quadratic <- lm(yield ~ nitrogen + I(nitrogen^2) + rainfall, data = crops)
+
+# Compare residual plots side by side
+par(mfrow = c(1, 2))
+
+plot(model_linear$fitted.values, resid(model_linear),
+     main = "Residuals vs Fitted (Linear Model)",
+     xlab = "Fitted values", ylab = "Residuals",
+     pch = 19, col = "steelblue")
+abline(h = 0, col = "red", lwd = 2)
+
+plot(model_quadratic$fitted.values, resid(model_quadratic),
+     main = "Residuals vs Fitted (Quadratic Model)",
+     xlab = "Fitted values", ylab = "Residuals",
+     pch = 19, col = "darkgreen")
+abline(h = 0, col = "red", lwd = 2)
+
+```
+
+
+## Question 6

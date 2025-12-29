@@ -1,0 +1,225 @@
+---
+title: "Linear Models"
+author: "HW2 -- Feedback"
+date: "2024-2025"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Note
+
+In this document I give some feedback to HW1. Note that I give more detailed answers than what I expected from you. I hope that you will learn from this feedback.
+
+
+
+```{r}
+# Change the path to the data file in the following line
+load(file="~/dropbox/education/LIMO/homeworks/2425/HW2/exam.RData")
+
+str(exam)
+
+exam$Biostat<-as.numeric(exam$specialisation=="BS")
+exam$DataSc<-as.numeric(exam$specialisation=="D")
+exam$Bioinf<-as.numeric(exam$specialisation=="BI")
+exam$Epi<-as.numeric(exam$specialisation=="E")
+```
+
+# Question 1
+
+## Question 1a
+
+Give an interpretation to all parameter estimates of model m1.
+
+```{r}
+m1<-lm(exam~homeworks+Biostat+Epi+Bioinf,data=exam)
+summary(m1)
+```
+
+From this output, and from the definitions of the columns *Biostat*, *Epi* and *Bioinf* of the dataset, we find that the model is given by ($i=1,\ldots, 38$)
+\[
+  Y_i = \beta_0 + \beta_1 \text{homework}_i + \beta_2 \text{Biostat}_i + \beta_3 \text{Epi}_i + \beta_4 \text{Bioinf}_i + \varepsilon_i,
+ \]
+ where 
+ 
+ - $Y_i$: the exam score of student $i$
+ 
+ - $\text{homework}_i$: the score on the homeworks for student $i$
+ 
+ - $\text{Biostat}_i$: this dummy variable is defined as 1 if student $i$ is in the biostatistics track, and as 0 otherwise
+ 
+ - $\text{Epi}_i$: this dummy variable is defined as 1 if student $i$ is in the quantitative epidemiology track, and as 0 otherwise
+ 
+ - $\text{Bioinf}_i$: this dummy variable is defined as 1 if student $i$ is in the bioinformatics track, and as 0 otherwise
+ 
+ - $\varepsilon_i$: the zero-mean error term with constant variance. These terms are assumed to the i.i.d.
+ 
+ 
+Hence, for students in the data science track, the model becomes
+\[
+  Y_i = \beta_0 + \beta_1 \text{homework}_i + \varepsilon_i.
+\]
+For students in the biostatistics track:
+\[
+  Y_i = \beta_0 + \beta_1 \text{homework}_i + \beta_2 + \varepsilon_i.
+\]
+For students in the quatitative epidemiology track:
+\[
+  Y_i = \beta_0 + \beta_1 \text{homework}_i + \beta_3 + \varepsilon_i.
+\]
+For students in the bioinformatics track:
+\[
+  Y_i = \beta_0 + \beta_1 \text{homework}_i + \beta_4 + \varepsilon_i.
+\]
+
+
+
+Interpretations:
+
+- effect of homeworks ($\hat\beta_1=21.6$): Among students in the same specialisation, for every additional point for the homework assignment, we estimate that on average the exam score increases with $21.6$ percent point.
+
+- effect of Biostat ($\hat\beta_2=0.7$): Among students with the same score for their homework, we estimate that the average score for the final exam of Biostat students is $0.7$ percent points larger than for students in the Data Science track. 
+
+- effect of Epi ($\hat\beta_3=6.8$): Among students with the same score for their homework, we estimate that the average score for the final exam of Epi students is $6.8$ percent points larger than for students in the Data Science track. 
+
+- effect of Bioinf ($\hat\beta_4=16$): Among students with the same score for their homework, we estimate that the average score for the final exam of Bioinformatics students is $16$ percent points larger than for students in the Data Science track. 
+
+
+## Question 1b
+
+Look at the results on the line of ``homeworks''. Based on this information, calculate a 95\% confidence interval (and give an interpretation).
+
+The 95\% confidence interval is given by
+\[
+   \left[21.6388-t_{33;0.975}\times 6.2665 ; 21.6388+t_{33;0.975}\times 6.2665\right]
+\]
+which is
+\[
+  [8.9 ; 34.4].
+\]
+So with a probability of 95\%, we exect that, among students in the same track, the average score on their final exam increases with $8.9$ up to $34.4$ percent point for each increase of their homework score with 1 point. 
+
+## Question 1c
+
+Look at the results on the line of ``homeworks''. Based on this information, what do you conclude based on the p-value?
+
+We read a p-value of $0.00154$. This is the p-value corresponding to the hypotheses
+\[
+  H_0: \beta_1 =0 \text{ versus } H_1: \beta_1\neq 0.
+\]
+Hence, at the 5\% level of significance we conclude to reject the null hypothesis and conclude that $\beta_1\neq 0$. Since the estimate of $\beta_1$ is $\hat\beta_1 = 21.6>0$, we can even conclude that at the 5\% level of significance that $\beta_1>0$. In other words: at the 5\% level of significance, we conclude that, among students in the same track, the score on the homeworks has a significant positive effect on the expected score of the final exam. 
+
+## Question 1d
+
+Add the main effect of simulation to the model. What is now the estimate of the effect of the homework score on the average exam score? Give an interpretation of this estimate.
+
+```{r}
+m2<-lm(exam~homeworks+Biostat+Epi+Bioinf+simulation,data=exam)
+summary(m2)
+```
+
+The estimate of the effect of homework is now $21.6$ (hardly different from the previous estimate), but this time we interpret it as follows: among students in the same specialisation with the same score for the simulation question, for every additional point for the homework assignment, we estimate that on average the exam score increases with $21.6$ percent point.
+
+## Question 1e
+
+Add the interaction effect of simulation and homework to the previous model. How do you interpret the interaction effect estimate? Also give a 95\% confidence interval of this interaction effect, and interpret this interval.
+
+```{r}
+m3<-lm(exam~homeworks+Biostat+Epi+Bioinf+simulation+homeworks*simulation,data=exam)
+summary(m3)
+```
+
+The fitted regression model can be written as
+\[
+  \widehat{E}(Y\mid \text{sim., hw, track})
+  = 39.1-2.4\times \text{hw}
+  +1.8\times \text{Biostat} 
+  + 9.4\times \text{Epi}
+  + 15.5 \times \text{Bioinf}
+  - 27.7 \times \text{sim} 
+  + 12.2 \times \text{hw}\times \text{sim}.
+\]
+This model can be equivalently written as
+\[
+  \widehat{E}(Y\mid \text{sim., hw, track})
+  = 39.1-2.4\times \text{hw}
+  +1.8\times \text{Biostat} 
+  + 9.4\times \text{Epi}
+  + 15.5 \times \text{Bioinf}
+  +\left(- 27.7 \times + 12.2 \times \text{hw}\right)\times  \text{sim}
+\]
+or
+\[
+  \widehat{E}(Y\mid \text{sim., hw, track})
+  = 39.1+\left(-2.4+ 12.2 \times\text{sim} \right)\times \text{hw}
+  +1.8\times \text{Biostat} 
+  + 9.4\times \text{Epi}
+  + 15.5 \times \text{Bioinf}
+  - 27.7 \times \text{sim} .
+\]
+
+The interaction effect of homeworks and the simulation question is estimated as $12.2$ and it is interpreted as follows: among students within the same specialisation, for each additional point for the simulation question, the effect of the homeworks increases with $12.2$ percent point. Or, equivalently: among students within the same specialisation, for each additional point for the homeworks, the effect of the simulation question increases with $12.2$ percent point. 
+
+Here are yet two another ways of formulating the effect of the interaction: 
+
+- for each additional point for the simulation question, the score on the final exam is expected to increase with
+\[
+  -27.7+12.2\times \text{homework},
+\]
+where *homework* is the score on the homework. Looking at the data, we can see the range of homework scores. 
+```{r}
+summary(exam$homeworks)
+```
+Hence, for students in the same track and with a score of $1.5$ for the homeworks, every additional point on the simulation question is expected to decrease the score on the final exam with $|-27.7+12.2\times 1.5|=9.4$ points. However, for students in the same track and with a score of $3$ for the homeworks, every additional point on the simulation question is expected to increase the score on the final exam with $-27.7+12.2\times 3=8.9$ points.
+
+- In a similar vein, for each additional point for the homeworks, the score on the final exam is expected to increase with
+\[
+  -2.4+12.2\times \text{simulation},
+\]
+where *simulation* is the score on the simulation question.
+```{r}
+summary(exam$simulation)
+```
+Hence, for students in the same track and with a score of 1 for the simulation question, for each additional point on the homeworks the exam score is expected to increase with $-2.4+12.2\times 1=9.8$ percent point. And, for students in the same track and with a score of 3 for the simulation question, for each additional point on the homeworks the exam score is expected to increase with $-2.4+12.2\times 3=34.2$ percent point.
+
+
+The 95\% confidence interval of the interaction effect is given next. 
+```{r}
+confint(m3)
+```
+
+
+The 95\% confidence interval of the interaction effect of simulation and homeworks goes from $-4.1$ up to $28.5$. Hence, among students within the same specialisation, for each additional point for the simulation question, we expect with a chance of 95\% that the effect of the homeworks increases with  $-4.1$ up to $28.5$ percent point for each additional point on the simulation question. 
+
+
+## Question 1f
+
+Is there a problem with multicollinearity in the model of the previous question?
+
+
+Let's look at the VIFs.
+
+```{r}
+library(car)
+vif(m3)
+```
+
+The output shows a large VIF for the estimates of the effects of the interaction (VIF$\approx 39$) and simulation (VIF$\approx 31$). Since in a model with interaction effects, we do no interpret the parameter estimates related to the main effects of the variables involved in the interaction, in this model it is only the high VIF of the interaction effect that may worry us. Also note that the interaction effect is not significant at the 5\% level of significance. This may perhaps be a consequence of the large VIF (i.e. a consequence of multicollinearity). 
+
+
+## Question 1g
+
+Formulate your final conclusion about the relationship between the score on the homeworks and the score on the exam questions (exclusive the question on simulations). Formulate your conclusion in layman’s terms.
+
+For this question we go back to model *m1*. 
+
+```{r}
+summary(m1)
+confint(m1)
+```
+
+We conclude that among students in the same specialisation, the score on the homeworks has a large positive effect on the expected score on the final exam. In particular, we expect (with a chance of 95\%) that each additional point for the homeworks will result in an increase of the final exam score of somewhere between approximately $9$ and $34$ percent point. So we advice studente to take the homework assignments seriously. 
+
+

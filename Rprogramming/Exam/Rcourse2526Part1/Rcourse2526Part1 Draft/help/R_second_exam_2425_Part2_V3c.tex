@@ -1,0 +1,1444 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Programming in R: Second chance exam part 2 (27/08/2025)},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Programming in R: Second chance exam part 2 (27/08/2025)}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{ISHIMWE Jean Bosco}
+\author{}
+\date{\vspace{-2.5em}}
+
+\begin{document}
+\maketitle
+
+\section{\texorpdfstring{Part 1 : the \texttt{Credit}
+data}{Part 1 : the Credit data}}\label{part-1-the-credit-data}
+
+For the analysis of this part we use the data \texttt{Credit} which is a
+part of the R package \texttt{ISLR}. This is the credit card balance
+data. More information can be found in
+\url{https://rdrr.io/cran/ISLR/man/Credit.html}. The code below can be
+used to access the data
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ISLR)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: package 'ISLR' was built under R version 4.5.1
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data}\NormalTok{(Credit)}
+\FunctionTok{names}\NormalTok{(Credit)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  [1] "ID"        "Income"    "Limit"     "Rating"    "Cards"     "Age"      
+##  [7] "Education" "Gender"    "Student"   "Married"   "Ethnicity" "Balance"
+\end{verbatim}
+
+\subsection{Question 1}\label{question-1}
+
+In this question we focus on the customer's gender (the variable
+\texttt{Gender}) and income (the variable \texttt{Income}).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Test the null hypothesis that the income of male and female are equal
+  against a two sided hypotheisis using a two-samples t-test assuming
+  equal variance of the income in the male and female populations. Use
+  \(\alpha=0.05\).
+\item
+  Test the assumption that the income variance is equal in the male and
+  female population.
+\item
+  Construct a \(90\%\) confidence interval for the different of income
+  mean between the male and female populations.
+\end{enumerate}
+
+\subsubsection{Solution Q1.1}\label{solution-q1.1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{t.test}\NormalTok{(Income }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Gender, }\AttributeTok{data =}\NormalTok{ Credit, }\AttributeTok{var.equal =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Two Sample t-test
+## 
+## data:  Income by Gender
+## t = 0.21423, df = 398, p-value = 0.8305
+## alternative hypothesis: true difference in means between group  Male and group Female is not equal to 0
+## 95 percent confidence interval:
+##  -6.184984  7.697761
+## sample estimates:
+##  mean in group  Male mean in group Female 
+##             45.61032             44.85393
+\end{verbatim}
+
+\subsubsection{Solution Q1.2}\label{solution-q1.2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{var.test}\NormalTok{(Income }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Gender, }\AttributeTok{data =}\NormalTok{ Credit)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  F test to compare two variances
+## 
+## data:  Income by Gender
+## F = 1.0394, num df = 192, denom df = 206, p-value = 0.784
+## alternative hypothesis: true ratio of variances is not equal to 1
+## 95 percent confidence interval:
+##  0.7870462 1.3746898
+## sample estimates:
+## ratio of variances 
+##           1.039445
+\end{verbatim}
+
+\subsubsection{Solution Q1.3}\label{solution-q1.3}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{t.test}\NormalTok{(Income }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Gender, }\AttributeTok{data =}\NormalTok{ Credit, }\AttributeTok{var.equal =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{conf.level =} \FloatTok{0.90}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Two Sample t-test
+## 
+## data:  Income by Gender
+## t = 0.21423, df = 398, p-value = 0.8305
+## alternative hypothesis: true difference in means between group  Male and group Female is not equal to 0
+## 90 percent confidence interval:
+##  -5.064830  6.577607
+## sample estimates:
+##  mean in group  Male mean in group Female 
+##             45.61032             44.85393
+\end{verbatim}
+
+\subsection{Question 2}\label{question-2}
+
+In this question we focus on the variable credit rating (the variable
+\texttt{Rating}) in addition to the variables from Question 1.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Produce Figure 2.1, 2.2, and 2.3.
+\item
+  Produce the table below (correlation between \texttt{Rating} and
+  \texttt{Income} by \texttt{Gender} group).
+\item
+  Fit the following linear regression model:
+\end{enumerate}
+
+\[\mbox{Income}_{i}=\beta_{0}+\beta_{1} \mbox{Rating}_{i} +\beta_{2} \mbox{Gender}_{i} +\varepsilon_{i}\].
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Define a R object \texttt{fit.coef} in which you store the parameter
+  estimates of the coefficients and print the object.
+\end{enumerate}
+
+\subsubsection{Solution Q2.1}\label{solution-q2.1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggplot2)}
+
+
+
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data=}\NormalTok{Credit, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{ Rating, }\AttributeTok{y=}\NormalTok{Income, }\AttributeTok{color=}\NormalTok{Gender)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+} 
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\AttributeTok{Male=}\StringTok{"red"}\NormalTok{, }\AttributeTok{Female=}\StringTok{"black"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{R_second_exam_2425_Part2_V3c_files/figure-latex/unnamed-chunk-5-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data=}\NormalTok{Credit, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{ Rating, }\AttributeTok{y=}\NormalTok{Income, }\AttributeTok{color=}\NormalTok{Gender)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{facet\_wrap}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{Gender, }\AttributeTok{scales=}\StringTok{"free"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\AttributeTok{Male=}\StringTok{"blue"}\NormalTok{, }\AttributeTok{Female=}\StringTok{"red"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{R_second_exam_2425_Part2_V3c_files/figure-latex/unnamed-chunk-5-2.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data=}\NormalTok{Credit, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{ Rating, }\AttributeTok{y=}\NormalTok{Income, }\AttributeTok{color=}\NormalTok{Gender)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{facet\_wrap}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{Gender) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\AttributeTok{Male=}\StringTok{"blue"}\NormalTok{, }\AttributeTok{Female=}\StringTok{"red"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{R_second_exam_2425_Part2_V3c_files/figure-latex/unnamed-chunk-5-3.pdf}
+
+\subsubsection{Solution Q2.2}\label{solution-q2.2}
+
+\subsubsection{Solution Q2.3}\label{solution-q2.3}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(Income}\SpecialCharTok{\textasciitilde{}}\NormalTok{Rating}\SpecialCharTok{+}\NormalTok{Gender, }\AttributeTok{data =}\NormalTok{Credit)}
+\FunctionTok{summary}\NormalTok{(model)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = Income ~ Rating + Gender, data = Credit)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -40.093 -18.248  -0.129  15.095  79.860 
+## 
+## Coefficients:
+##                Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)  -18.129759   2.918060  -6.213 1.31e-09 ***
+## Rating         0.180302   0.006986  25.808  < 2e-16 ***
+## GenderFemale  -1.251781   2.160496  -0.579    0.563    
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 21.59 on 397 degrees of freedom
+## Multiple R-squared:  0.6266, Adjusted R-squared:  0.6247 
+## F-statistic: 333.1 on 2 and 397 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\subsubsection{Solution Q2.4}\label{solution-q2.4}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fit.coef }\OtherTok{\textless{}{-}} \FunctionTok{coef}\NormalTok{(model)}
+\NormalTok{fit.coef}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  (Intercept)       Rating GenderFemale 
+##  -18.1297590    0.1803021   -1.2517805
+\end{verbatim}
+
+\subsection{Question 3}\label{question-3}
+
+In this question, you will continue working with the \texttt{Credit}
+dataset. The focus is on transforming numeric variables and writing R
+functions for computing \texttt{column-wise} ratios.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Create a new numeric variable called \texttt{UtilizationRatio} in the
+  \texttt{Credit} dataset defined as:
+\end{enumerate}
+
+\[UtilizationRatio= \frac{Limit}{Balance}\] Assign \texttt{NA} if
+\texttt{Limit} is zero or missing.
+
+What is the mean, median, and standard deviation of
+\texttt{UtilizationRatio}? Round-off your statistics to the nearest 2
+decimal places.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Write a general-purpose function \texttt{make\_ratio()} that:
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  Takes two column names (as strings) as input
+\item
+  Returns a numeric vector: the element-wise ratio of the first column
+  divided by the second
+\item
+  Handles missing and zero denominators by returning NA
+\item
+  Returns an error \texttt{Both\ columns\ must\ be\ numeric} if the
+  inputs are not both numeric
+\end{itemize}
+
+Use \texttt{"Rating"} and \texttt{"Age"} as the string column names to
+test your function and create a column \texttt{RatingPerAge}as in the
+code below:
+
+\texttt{Credit\$RatingPerAge\ \textless{}-\ make\_ratio("Rating",\ "Age")}
+
+Sort the \texttt{Credit} dataset by descending \texttt{RatingPerAge}.
+Show top 10 observations.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Using the \texttt{Credit} dataset and \texttt{RatingPerAge} variable
+  created in Question 3.2, we are interested in \textbf{visualizing the
+  empirical cumulative distribution function (ECDF)} values for
+  \texttt{RatingPerAge}. Use the following code to create a new dataset
+  \texttt{Credit\_animate}.
+\end{enumerate}
+
+Produce animated Figure 3.1 showing the cumulative distribution of the
+\texttt{RatingPerAge} values from the \texttt{Credit\_animate} dataset.
+This plot visualizes the ECDF values calculated using the code above.
+
+\subsubsection{Solution Q3.1}\label{solution-q3.1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## -- Attaching core tidyverse packages ------------------------ tidyverse 2.0.0 --
+## v dplyr     1.1.4     v readr     2.1.5
+## v forcats   1.0.0     v stringr   1.5.1
+## v lubridate 1.9.4     v tibble    3.2.1
+## v purrr     1.0.4     v tidyr     1.3.1
+## -- Conflicts ------------------------------------------ tidyverse_conflicts() --
+## x dplyr::filter() masks stats::filter()
+## x dplyr::lag()    masks stats::lag()
+## i Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Credit }\OtherTok{\textless{}{-}}\NormalTok{ Credit }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{UtilizationRatio =} \FunctionTok{if\_else}\NormalTok{(Balance }\SpecialCharTok{==} \DecValTok{0} \SpecialCharTok{|} \FunctionTok{is.na}\NormalTok{(Balance) }\SpecialCharTok{|} \FunctionTok{is.na}\NormalTok{(Limit),}
+                               \ConstantTok{NA\_real\_}\NormalTok{,}
+\NormalTok{                               Limit }\SpecialCharTok{/}\NormalTok{ Balance)}
+\NormalTok{  )}
+
+\NormalTok{Credit }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{mean =} \FunctionTok{round}\NormalTok{(}\FunctionTok{mean}\NormalTok{(UtilizationRatio, }\AttributeTok{na.rm=}\ConstantTok{TRUE}\NormalTok{), }\DecValTok{2}\NormalTok{),}
+    \AttributeTok{median =} \FunctionTok{round}\NormalTok{(}\FunctionTok{median}\NormalTok{(UtilizationRatio, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}\DecValTok{2}\NormalTok{),}
+    \AttributeTok{standard\_deviation =} \FunctionTok{round}\NormalTok{(}\FunctionTok{sd}\NormalTok{(UtilizationRatio, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}\DecValTok{2}\NormalTok{)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    mean median standard_deviation
+## 1 15.58   8.26               34.7
+\end{verbatim}
+
+\subsubsection{Solution Q3.2}\label{solution-q3.2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{make\_ratio }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(col1, col2) \{}
+  
+  \ControlFlowTok{if}\NormalTok{ (}\SpecialCharTok{!}\FunctionTok{is.numeric}\NormalTok{(Credit[[col1]]) }\SpecialCharTok{|} \SpecialCharTok{!}\FunctionTok{is.numeric}\NormalTok{(Credit[[col2]])) \{}
+    \FunctionTok{stop}\NormalTok{(}\StringTok{"Both columns must be numeric"}\NormalTok{)}
+\NormalTok{  \}}
+  
+ 
+\NormalTok{  numerator }\OtherTok{\textless{}{-}}\NormalTok{ Credit[[col1]]}
+\NormalTok{  denominator }\OtherTok{\textless{}{-}}\NormalTok{ Credit[[col2]]}
+  
+\NormalTok{  ratio }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(denominator) }\SpecialCharTok{|}\NormalTok{ denominator }\SpecialCharTok{==} \DecValTok{0}\NormalTok{, }\ConstantTok{NA}\NormalTok{, numerator }\SpecialCharTok{/}\NormalTok{ denominator)}
+  \FunctionTok{return}\NormalTok{(ratio)}
+\NormalTok{\}}
+
+
+\NormalTok{Credit}\SpecialCharTok{$}\NormalTok{RatingPerAge }\OtherTok{\textless{}{-}} \FunctionTok{make\_ratio}\NormalTok{(}\StringTok{"Rating"}\NormalTok{, }\StringTok{"Age"}\NormalTok{)}
+
+\NormalTok{Credit\_sorted }\OtherTok{\textless{}{-}}\NormalTok{ Credit[}\FunctionTok{order}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{Credit}\SpecialCharTok{$}\NormalTok{RatingPerAge), ]}
+
+
+\FunctionTok{head}\NormalTok{(Credit\_sorted, }\DecValTok{10}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##      ID  Income Limit Rating Cards Age Education Gender Student Married
+## 29   29 186.634 13414    949     2  41        14 Female      No     Yes
+## 86   86 152.298 12066    828     4  41        12 Female      No     Yes
+## 11   11  63.095  8117    589     4  30        14   Male      No     Yes
+## 4     4 148.924  9504    681     3  36        11 Female      No      No
+## 45   45  31.861  6375    469     3  25        16 Female      No     Yes
+## 194 194 130.209 10088    730     7  39        19 Female      No     Yes
+## 44   44  36.929  6257    445     1  24        14 Female      No     Yes
+## 67   67 113.829  9704    694     4  38        13 Female      No     Yes
+## 294 294 140.672 11200    817     7  46         9   Male      No     Yes
+## 19   19  49.570  6384    448     1  28         9 Female      No     Yes
+##            Ethnicity Balance UtilizationRatio RatingPerAge
+## 29  African American    1809         7.415146     23.14634
+## 86             Asian    1779         6.782462     20.19512
+## 11         Caucasian    1407         5.769012     19.63333
+## 4              Asian     964         9.858921     18.91667
+## 45         Caucasian    1120         5.691964     18.76000
+## 194        Caucasian    1426         7.074334     18.71795
+## 44             Asian     976         6.410861     18.54167
+## 67             Asian    1388         6.991354     18.26316
+## 294 African American    1677         6.678593     17.76087
+## 19             Asian     891         7.164983     16.00000
+\end{verbatim}
+
+\subsubsection{Solution Q3.3}\label{solution-q3.3}
+
+\section{\texorpdfstring{Part 2: the external \texttt{opt} datasets
+(Question 4-Question
+6)}{Part 2: the external opt datasets (Question 4-Question 6)}}\label{part-2-the-external-opt-datasets-question-4-question-6}
+
+In this section, we focus on 3 \textbf{external} Excel files that
+contain data of Obstetrics and Periodontal Therapy.The external files
+are available online in BB. Description of each variable can be seen in
+\url{https://rdrr.io/cran/medicaldata/man/opt.html}. To access the
+datasets \texttt{opt1}, \texttt{opt2} and \texttt{opt3}, these Excel
+files first need to be imported to R. This means that you need to read
+these external files to R. The excel files are available in BB. If you
+do not know how to do it you can look at
+\url{https://datatofish.com/import-excel-r/}. \newline
+
+The datasets \texttt{opt1} and \texttt{opt2} contain the same
+information about different trial participants (i.e., different
+subjects), while the dataset \texttt{opt3} contains additional
+information about the medical condition (disease) of the participants.
+Variables names for all datasets are given below.
+
+\subsection{Question 4}\label{question-4}
+
+In this question we focus on the dataset \texttt{opt3}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  In the \texttt{opt3} dataset, the variable \texttt{Diabetes} is
+  recorded as ``Yes'' and ``No'' while the variable
+  \texttt{Hypertension} as ``Y'' and ``N'' (see the panel below).
+  Replace values of \texttt{Hypertension} from ``Y'' into ``Yes'' and
+  ``N'' into ``No''.
+\item
+  Produce a \(2 \times 2\) table for \textbf{Hypertension X Diabetes}
+  and based on this table, produce Figure 4.1 which shows the proportion
+  of observations in each combination of Hypertension and Diabetes.
+\item
+  Use the R function \texttt{prop.test()} to test the hypothesis that
+  the proportion of Hypertension among the subjects with Diabetes is
+  equal to the proportion of Hypertension among the subjects without
+  Diabetes.
+\item
+  In the dataset created in Question 3.1, the information of each
+  patients appears in one line. Define a new variable, \texttt{Disease}
+  which includes the information about the two variables
+  \texttt{Hypertension} and \texttt{Diabetes} in one ``Yes/No''
+  variable. Note that after the transformation the new data consists of
+  \textbf{two lines per subject} as can be seen in the panel below.
+\end{enumerate}
+
+\subsubsection{Solution 4.1}\label{solution-4.1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(readxl)}
+\FunctionTok{library}\NormalTok{(dplyr)}
+
+
+\NormalTok{opt3 }\OtherTok{\textless{}{-}} \FunctionTok{read\_excel}\NormalTok{(}\StringTok{"opt3.xlsx"}\NormalTok{, }\AttributeTok{sheet =} \DecValTok{1}\NormalTok{)}
+
+
+\NormalTok{opt3 }\OtherTok{\textless{}{-}}\NormalTok{ opt3 }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{Hypertension =} \FunctionTok{recode}\NormalTok{(Hypertension, }\StringTok{"Y"} \OtherTok{=} \StringTok{"Yes"}\NormalTok{, }\StringTok{"N"} \OtherTok{=} \StringTok{"No"}\NormalTok{),}
+   
+    \AttributeTok{Hypertension =} \FunctionTok{factor}\NormalTok{(Hypertension, }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"No"}\NormalTok{, }\StringTok{"Yes"}\NormalTok{)),}
+    \AttributeTok{Diabetes     =} \FunctionTok{factor}\NormalTok{(Diabetes,     }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"No"}\NormalTok{, }\StringTok{"Yes"}\NormalTok{))}
+\NormalTok{  )}
+
+\NormalTok{dplyr}\SpecialCharTok{::}\FunctionTok{slice\_head}\NormalTok{(opt3, }\AttributeTok{n =} \DecValTok{6}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 6 x 4
+##   participantID clinic Hypertension Diabetes
+##           <dbl> <chr>  <fct>        <fct>   
+## 1        100034 NY     No           No      
+## 2        100042 NY     No           No      
+## 3        100067 NY     No           No      
+## 4        100083 NY     No           No      
+## 5        100091 NY     No           No      
+## 6        100109 NY     No           No
+\end{verbatim}
+
+\subsubsection{Solution 4.2}\label{solution-4.2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggplot2)}
+
+
+\NormalTok{tab\_2x2 }\OtherTok{\textless{}{-}} \FunctionTok{with}\NormalTok{(opt3, }\FunctionTok{table}\NormalTok{(Hypertension, Diabetes))}
+\NormalTok{tab\_2x2}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##             Diabetes
+## Hypertension  No Yes
+##          No  757  19
+##          Yes  21   3
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{prop.table}\NormalTok{(tab\_2x2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##             Diabetes
+## Hypertension      No     Yes
+##          No  0.94625 0.02375
+##          Yes 0.02625 0.00375
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{props\_df }\OtherTok{\textless{}{-}} \FunctionTok{as.data.frame}\NormalTok{(tab\_2x2) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{rename}\NormalTok{(}\AttributeTok{Hyper =}\NormalTok{ Hypertension, }\AttributeTok{Diab =}\NormalTok{ Diabetes, }\AttributeTok{n =}\NormalTok{ Freq) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{prop =}\NormalTok{ n }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(n),}
+    \AttributeTok{name =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"Hyper.{-}"}\NormalTok{, }\FunctionTok{substr}\NormalTok{(}\FunctionTok{as.character}\NormalTok{(Hyper), }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{),}
+                  \StringTok{"/Diab.{-}"}\NormalTok{,  }\FunctionTok{substr}\NormalTok{(}\FunctionTok{as.character}\NormalTok{(Diab),  }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{))}
+\NormalTok{  )}
+
+\FunctionTok{ggplot}\NormalTok{(props\_df, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ name, }\AttributeTok{y =}\NormalTok{ prop)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{"name"}\NormalTok{, }\AttributeTok{y =} \StringTok{"value"}\NormalTok{, }\AttributeTok{caption =} \StringTok{"Figure 4.1"}\NormalTok{) }
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{R_second_exam_2425_Part2_V3c_files/figure-latex/unnamed-chunk-13-1.pdf}
+
+\subsubsection{Solution 4.3}\label{solution-4.3}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# contingency table (already built as tab\_2x2)}
+\CommentTok{\# successes: Hypertension == "Yes" in each Diabetes group}
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(tab\_2x2[}\StringTok{"Yes"}\NormalTok{, }\StringTok{"Yes"}\NormalTok{], tab\_2x2[}\StringTok{"Yes"}\NormalTok{, }\StringTok{"No"}\NormalTok{])}
+
+\CommentTok{\# totals in each Diabetes group}
+\NormalTok{n }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FunctionTok{colSums}\NormalTok{(tab\_2x2)[}\StringTok{"Yes"}\NormalTok{], }\FunctionTok{colSums}\NormalTok{(tab\_2x2)[}\StringTok{"No"}\NormalTok{])}
+
+\FunctionTok{prop.test}\NormalTok{(}\AttributeTok{x =}\NormalTok{ x, }\AttributeTok{n =}\NormalTok{ n, }\AttributeTok{correct =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in prop.test(x = x, n = n, correct = TRUE): Chi-squared approximation
+## may be incorrect
+\end{verbatim}
+
+\begin{verbatim}
+## 
+##  2-sample test for equality of proportions with continuity correction
+## 
+## data:  x out of n
+## X-squared = 5.4379, df = 1, p-value = 0.0197
+## alternative hypothesis: two.sided
+## 95 percent confidence interval:
+##  -0.05785082  0.27659352
+## sample estimates:
+##     prop 1     prop 2 
+## 0.13636364 0.02699229
+\end{verbatim}
+
+\subsubsection{Solution 4.4}\label{solution-4.4}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(tidyr)}
+
+\NormalTok{opt3\_long }\OtherTok{\textless{}{-}}\NormalTok{ opt3 }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{pivot\_longer}\NormalTok{(}
+    \AttributeTok{cols =} \FunctionTok{c}\NormalTok{(Hypertension, Diabetes),}
+    \AttributeTok{names\_to =} \StringTok{"Disease"}\NormalTok{,}
+    \AttributeTok{values\_to =} \StringTok{"YesNo"}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(participantID, Disease)}
+
+\FunctionTok{head}\NormalTok{(opt3\_long, }\DecValTok{6}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 6 x 4
+##   participantID clinic Disease      YesNo
+##           <dbl> <chr>  <chr>        <fct>
+## 1        100034 NY     Diabetes     No   
+## 2        100034 NY     Hypertension No   
+## 3        100042 NY     Diabetes     No   
+## 4        100042 NY     Hypertension No   
+## 5        100067 NY     Diabetes     No   
+## 6        100067 NY     Hypertension No
+\end{verbatim}
+
+\subsection{Question 5}\label{question-5}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  For each of the three datasets that you imported to R, how many
+  observations and variables are included in the dataset?
+\item
+  Merge the datasets \texttt{opt1}, \texttt{opt2} and \texttt{opt3} and
+  include all participants from the datasets \texttt{opt1} and
+  \texttt{opt2}. How many observations (lines) and variables (columns)
+  there are in the merged dataset?
+\item
+  For the merged dataset, count the missing data in each variable and
+  remove them.
+\item
+  Produce the Figure 5.1.
+\item
+  Use the merged data that you created in Question 5.3 and fit a two-way
+  ANOVA model for which BMI is the response variable and the treatment
+  group and Hypertension are the factors.
+\item
+  Let \(e_{i}\) be the residual for the \(i\)th subject. We define the
+  standardized residual as \[ r_{i}=\frac{e_{i}}{\sqrt{MSE}}.\] Produce
+  Figure 5.2 that presents a normal probability plot for the
+  standardized residuals
+\end{enumerate}
+
+\subsubsection{Solution 5.1}\label{solution-5.1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(readxl)}
+\FunctionTok{library}\NormalTok{(dplyr)}
+\FunctionTok{library}\NormalTok{(tidyr)}
+\FunctionTok{library}\NormalTok{(ggplot2)}
+\FunctionTok{library}\NormalTok{(forcats)}
+
+\NormalTok{opt1 }\OtherTok{\textless{}{-}} \FunctionTok{read\_excel}\NormalTok{(}\StringTok{"opt1.xlsx"}\NormalTok{)}
+\NormalTok{opt2 }\OtherTok{\textless{}{-}} \FunctionTok{read\_excel}\NormalTok{(}\StringTok{"opt2.xlsx"}\NormalTok{)}
+\NormalTok{opt3 }\OtherTok{\textless{}{-}} \FunctionTok{read\_excel}\NormalTok{(}\StringTok{"opt3.xlsx"}\NormalTok{)}
+
+\FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{dataset =} \FunctionTok{c}\NormalTok{(}\StringTok{"opt1"}\NormalTok{, }\StringTok{"opt2"}\NormalTok{, }\StringTok{"opt3"}\NormalTok{),}
+  \AttributeTok{n\_rows =} \FunctionTok{c}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(opt1), }\FunctionTok{nrow}\NormalTok{(opt2), }\FunctionTok{nrow}\NormalTok{(opt3)),}
+  \AttributeTok{n\_cols =} \FunctionTok{c}\NormalTok{(}\FunctionTok{ncol}\NormalTok{(opt1), }\FunctionTok{ncol}\NormalTok{(opt2), }\FunctionTok{ncol}\NormalTok{(opt3))}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 3 x 3
+##   dataset n_rows n_cols
+##   <chr>    <int>  <int>
+## 1 opt1       380      7
+## 2 opt2       423      7
+## 3 opt3       800      4
+\end{verbatim}
+
+\subsubsection{Solution 5.2}\label{solution-5.2}
+
+\subsubsection{Solution 5.3}\label{solution-5.3}
+
+\subsubsection{Solution 5.4}\label{solution-5.4}
+
+\subsubsection{Solution 5.5}\label{solution-5.5}
+
+\subsubsection{Solution 5.6}\label{solution-5.6}
+
+\subsection{Question 6}\label{question-6}
+
+For this question, use the merged dataset that was created in Question
+5.3.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Calculate the corelation between the variable \texttt{BMI} and the
+  variable \texttt{Birthweight} by group (\texttt{Group}).
+\item
+  Produce Figure 6.1.
+\end{enumerate}
+
+\section{\texorpdfstring{Part 3: the \texttt{weather}
+data}{Part 3: the weather data}}\label{part-3-the-weather-data}
+
+In this part of the exam, we focus on the \texttt{weather} dataset which
+is a part of the \texttt{rattle} R package. To access the data you need
+to install the package. More information can be found in
+\url{https://search.r-project.org/CRAN/refmans/rattle/html/weather.html}.
+Use the code below to access the data.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(rattle)}
+\FunctionTok{data}\NormalTok{(weather)}
+\FunctionTok{names}\NormalTok{(weather)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  [1] "Date"          "Location"      "MinTemp"       "MaxTemp"      
+##  [5] "Rainfall"      "Evaporation"   "Sunshine"      "WindGustDir"  
+##  [9] "WindGustSpeed" "WindDir9am"    "WindDir3pm"    "WindSpeed9am" 
+## [13] "WindSpeed3pm"  "Humidity9am"   "Humidity3pm"   "Pressure9am"  
+## [17] "Pressure3pm"   "Cloud9am"      "Cloud3pm"      "Temp9am"      
+## [21] "Temp3pm"       "RainToday"     "RISK_MM"       "RainTomorrow"
+\end{verbatim}
+
+\subsection{Question 7}\label{question-7}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Create a new data frame, \texttt{weather2}, for which the number of
+  hours of bright sunshine in the day (the variable \texttt{Sunshine})
+  is lower than 7 and the humidity at 9am (the variable
+  \texttt{Humidity9am}) is lower than 70. How many observations are
+  included in this data frame?
+\item
+  What are the average the so-called Class A pan evaporation (mm) in the
+  24 hours to 9am (the variable \texttt{Evaporation} ) and the average
+  temperature (degrees C) at 9am (the variable \texttt{Temp9am}) for the
+  dataset created in Question 7.1.
+\item
+  Visualize the relationship between \texttt{Evaporation} and
+  \texttt{Temp9am} for the dataset created in Question 7.1 as shown in
+  Figure 7.1.
+\item
+  Identify the outlying observations for which the average temperature
+  (degrees C) at 9am (the variable \texttt{Temp9am}) is smaller than 10
+  or higher than 20 in the dataset created in Question 7.1. Add the
+  value of the average temperature (degrees C) at 9am to the figure
+  (inside the frame) as shown in Figure 7.2.
+\item
+  Exclude the three outliers that was marked in Figure 7.2 from the data
+  and produce Figure 7.3, label points with extreme values of
+  \texttt{Evaporation} i.e, observation for which the value of the
+  variable \texttt{Evaporation} is above the 90th percentile.
+\end{enumerate}
+
+\subsubsection{Solution Q7.1}\label{solution-q7.1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(rattle)}
+\FunctionTok{library}\NormalTok{(dplyr)}
+
+\FunctionTok{data}\NormalTok{(weather)}
+\NormalTok{weather2 }\OtherTok{\textless{}{-}}\NormalTok{ weather }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(Sunshine }\SpecialCharTok{\textless{}} \DecValTok{7}\NormalTok{, Humidity9am }\SpecialCharTok{\textless{}} \DecValTok{70}\NormalTok{)}
+
+\FunctionTok{nrow}\NormalTok{(weather2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 26
+\end{verbatim}
+
+\subsubsection{Solution Q7.2}\label{solution-q7.2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{weather2 }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarize}\NormalTok{(}
+    \AttributeTok{mean\_Evaporation =} \FunctionTok{mean}\NormalTok{(Evaporation, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{mean\_Temp9am     =} \FunctionTok{mean}\NormalTok{(Temp9am, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 1 x 2
+##   mean_Evaporation mean_Temp9am
+##              <dbl>        <dbl>
+## 1             5.53         13.6
+\end{verbatim}
+
+\subsubsection{Solution Q7.3}\label{solution-q7.3}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggplot2)}
+
+\FunctionTok{ggplot}\NormalTok{(weather2, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ Temp9am, }\AttributeTok{y =}\NormalTok{ Evaporation)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{()}\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{color =} \StringTok{"blue"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\includegraphics{R_second_exam_2425_Part2_V3c_files/figure-latex/unnamed-chunk-25-1.pdf}
+
+\subsubsection{Solution Q7.4}\label{solution-q7.4}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggplot2)}
+\FunctionTok{library}\NormalTok{(dplyr)}
+
+\NormalTok{outliers }\OtherTok{\textless{}{-}}\NormalTok{ weather2 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(Temp9am }\SpecialCharTok{\textless{}} \DecValTok{10} \SpecialCharTok{|}\NormalTok{ Temp9am }\SpecialCharTok{\textgreater{}} \DecValTok{20}\NormalTok{)}
+
+\FunctionTok{ggplot}\NormalTok{(weather2, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ Temp9am, }\AttributeTok{y =}\NormalTok{ Evaporation)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{color =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{color =} \StringTok{"blue"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_text}\NormalTok{(}\AttributeTok{data =}\NormalTok{ outliers, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{label =} \FunctionTok{round}\NormalTok{(Temp9am, }\DecValTok{1}\NormalTok{)), }
+            \AttributeTok{vjust =} \SpecialCharTok{{-}}\FloatTok{0.6}\NormalTok{, }\AttributeTok{size =} \FloatTok{1.5}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\includegraphics{R_second_exam_2425_Part2_V3c_files/figure-latex/unnamed-chunk-26-1.pdf}
+
+\subsubsection{Solution Q7.5}\label{solution-q7.5}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggplot2)}
+\FunctionTok{library}\NormalTok{(dplyr)}
+
+\NormalTok{outliers }\OtherTok{\textless{}{-}}\NormalTok{ weather2 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(Temp9am }\SpecialCharTok{\textless{}} \DecValTok{10} \SpecialCharTok{|}\NormalTok{ Temp9am }\SpecialCharTok{\textgreater{}} \DecValTok{20}\NormalTok{)}
+\NormalTok{weather2\_no\_out }\OtherTok{\textless{}{-}} \FunctionTok{anti\_join}\NormalTok{(weather2, outliers, }\AttributeTok{by =} \FunctionTok{colnames}\NormalTok{(weather2))}
+
+\NormalTok{p90 }\OtherTok{\textless{}{-}} \FunctionTok{quantile}\NormalTok{(weather2\_no\_out}\SpecialCharTok{$}\NormalTok{Evaporation, }\FloatTok{0.9}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{hi  }\OtherTok{\textless{}{-}}\NormalTok{ weather2\_no\_out }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(Evaporation }\SpecialCharTok{\textgreater{}}\NormalTok{ p90)}
+
+\FunctionTok{ggplot}\NormalTok{(weather2\_no\_out, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ Temp9am, }\AttributeTok{y =}\NormalTok{ Evaporation)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{color =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{color =} \StringTok{"blue"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_text}\NormalTok{(}\AttributeTok{data =}\NormalTok{ hi, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{label =} \FunctionTok{round}\NormalTok{(Evaporation, }\DecValTok{1}\NormalTok{)),}
+            \AttributeTok{vjust =} \SpecialCharTok{{-}}\FloatTok{0.6}\NormalTok{, }\AttributeTok{color =} \StringTok{"red"}\NormalTok{, }\AttributeTok{size =} \DecValTok{2}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{"Temp9am"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Evaporation"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\includegraphics{R_second_exam_2425_Part2_V3c_files/figure-latex/unnamed-chunk-27-1.pdf}
+
+\subsection{Question 8}\label{question-8}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Define a new categorical variable \texttt{MinTemp\_cat} in the
+  following way: Re-code the variable \texttt{MinTemp} into three
+  categories:
+
+  MinTemp \textless0: Low.\\
+  MinTemp 0-10: Medium.\\
+  MinTemp \textgreater10: High.
+\end{enumerate}
+
+Produce the frequency table below and Figure 8.1 (the figure shows the
+proportion of each category of the variable \texttt{MinTemp\_cat} across
+the levels of the variable \texttt{RainToday}).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Use a chi-square test to test the hypothesis whether or not
+  precipitation (mm) in the 24 hours to 9am exceeds 1mm (the variable
+  \texttt{RainToday}) and the categorical the minimum temperature
+  variable \texttt{MinTemp\_cat} are independent.
+\end{enumerate}
+
+\subsubsection{Solution Q8.1}\label{solution-q8.1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(dplyr)}
+\FunctionTok{library}\NormalTok{(ggplot2)}
+
+\NormalTok{weather2 }\OtherTok{\textless{}{-}}\NormalTok{ weather2 }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{MinTemp\_cat =} \FunctionTok{case\_when}\NormalTok{(}
+\NormalTok{      MinTemp }\SpecialCharTok{\textless{}} \DecValTok{10} \SpecialCharTok{\textasciitilde{}} \StringTok{"Low"}\NormalTok{,}
+\NormalTok{      MinTemp }\SpecialCharTok{\textgreater{}=} \DecValTok{10} \SpecialCharTok{\&}\NormalTok{ MinTemp }\SpecialCharTok{\textless{}} \DecValTok{20} \SpecialCharTok{\textasciitilde{}} \StringTok{"Medium"}\NormalTok{,}
+\NormalTok{      MinTemp }\SpecialCharTok{\textgreater{}=} \DecValTok{20} \SpecialCharTok{\textasciitilde{}} \StringTok{"High"}\NormalTok{,}
+      \ConstantTok{TRUE} \SpecialCharTok{\textasciitilde{}} \ConstantTok{NA\_character\_}
+\NormalTok{    )}
+\NormalTok{  )}
+
+\NormalTok{prop\_data }\OtherTok{\textless{}{-}}\NormalTok{ weather2 }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{count}\NormalTok{(MinTemp\_cat, RainToday) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(MinTemp\_cat) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{Proportion =}\NormalTok{ n }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(n)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ungroup}\NormalTok{()}
+
+\FunctionTok{ggplot}\NormalTok{(prop\_data, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ MinTemp\_cat, }\AttributeTok{y =}\NormalTok{ Proportion, }\AttributeTok{fill =}\NormalTok{ RainToday)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{(}\AttributeTok{position =} \StringTok{"dodge"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Proportion of MinTemp\_cat across levels of RainToday"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"MinTemp Category (MinTemp\_cat)"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Proportion"}\NormalTok{,}
+    \AttributeTok{caption =} \StringTok{"Figure 8.1"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"No"} \OtherTok{=} \StringTok{"\#F8766D"}\NormalTok{, }\StringTok{"Yes"} \OtherTok{=} \StringTok{"\#00BFC4"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{hjust =} \FloatTok{0.5}\NormalTok{),}
+    \AttributeTok{plot.caption =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{hjust =} \FloatTok{0.5}\NormalTok{)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{R_second_exam_2425_Part2_V3c_files/figure-latex/unnamed-chunk-28-1.pdf}
+
+\subsubsection{Solution Q8.2}\label{solution-q8.2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tab\_8 }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(weather2}\SpecialCharTok{$}\NormalTok{RainToday, weather2}\SpecialCharTok{$}\NormalTok{MinTemp\_cat)}
+\FunctionTok{chisq.test}\NormalTok{(tab\_8)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in chisq.test(tab_8): Chi-squared approximation may be incorrect
+\end{verbatim}
+
+\begin{verbatim}
+## 
+##  Pearson's Chi-squared test
+## 
+## data:  tab_8
+## X-squared = 5.881, df = 2, p-value = 0.05284
+\end{verbatim}
+
+\subsection{Question 9}\label{question-9}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Create a new dataset \texttt{weather\_extremes} that contains
+  observations where the maximum temperature (\texttt{MaxTemp}) is
+  greater than 40°C or the minimum temperature (\texttt{MinTemp}) is
+  below 0°C. How many observations are in this data frame?
+\item
+  Without creating a new dataset, display the first 7 rows of the
+  following variables from the weather dataset: \texttt{MinTemp},
+  \texttt{MaxTemp}, \texttt{WindSpeed3pm}, \texttt{Humidity3pm}, and
+  \texttt{Rainfall.}
+\item
+  Produce Figure 9.1 showing the relationship between maximum
+  temperature (\texttt{MaxTemp}) and humidity at 3pm
+  (\texttt{Humidity3pm}) for the \texttt{weather\_extremes} dataset
+  created in 9.1. Create a scatter plot where the color of the points
+  represents wind speed (\texttt{WindSpeed3pm}) and the size of the
+  points represents rainfall (\texttt{Rainfall}).
+\end{enumerate}
+
+\subsubsection{Solution Q9.1}\label{solution-q9.1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{weather\_extremes }\OtherTok{\textless{}{-}} \FunctionTok{subset}\NormalTok{(weather, MaxTemp }\SpecialCharTok{\textgreater{}} \DecValTok{40} \SpecialCharTok{|}\NormalTok{ MinTemp }\SpecialCharTok{\textless{}} \DecValTok{0}\NormalTok{)}
+\FunctionTok{nrow}\NormalTok{(weather\_extremes)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 51
+\end{verbatim}
+
+\subsubsection{Solution Q9.2}\label{solution-q9.2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{head}\NormalTok{(weather[, }\FunctionTok{c}\NormalTok{(}\StringTok{"MinTemp"}\NormalTok{, }\StringTok{"MaxTemp"}\NormalTok{, }\StringTok{"WindSpeed3pm"}\NormalTok{, }\StringTok{"Humidity3pm"}\NormalTok{, }\StringTok{"Rainfall"}\NormalTok{)], }\DecValTok{7}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 7 x 5
+##   MinTemp MaxTemp WindSpeed3pm Humidity3pm Rainfall
+##     <dbl>   <dbl>        <dbl>       <int>    <dbl>
+## 1     8      24.3           20          29      0  
+## 2    14      26.9           17          36      3.6
+## 3    13.7    23.4            6          69      3.6
+## 4    13.3    15.5           24          56     39.8
+## 5     7.6    16.1           28          49      2.8
+## 6     6.2    16.9           24          57      0  
+## 7     6.1    18.2           26          47      0.2
+\end{verbatim}
+
+\subsubsection{Solution Q9.3}\label{solution-q9.3}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggplot2)}
+
+\FunctionTok{ggplot}\NormalTok{(weather\_extremes, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ MaxTemp, }\AttributeTok{y =}\NormalTok{ Humidity3pm, }
+                             \AttributeTok{color =}\NormalTok{ WindSpeed3pm, }\AttributeTok{size =}\NormalTok{ Rainfall)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{alpha =} \FloatTok{0.8}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_viridis\_c}\NormalTok{(}\AttributeTok{option =} \StringTok{"viridis"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{x =} \StringTok{"MaxTemp"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Humidity3pm"}\NormalTok{,}
+    \AttributeTok{color =} \StringTok{"WindSpeed3pm"}\NormalTok{,}
+    \AttributeTok{size =} \StringTok{"Rainfall"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{plot.caption =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{hjust =} \FloatTok{0.5}\NormalTok{)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{R_second_exam_2425_Part2_V3c_files/figure-latex/unnamed-chunk-32-1.pdf}
+
+\section{\texorpdfstring{Part 4: the \texttt{titanic\_train}
+data}{Part 4: the titanic\_train data}}\label{part-4-the-titanic_train-data}
+
+In this part of the exam, the questions are focused on the
+\texttt{titanic\_train} dataset which is a part of the \texttt{titanic}
+R package. To access the data you need to install the package. More
+information about the dataset and variables can be found in
+\url{https://rdrr.io/cran/titanic/man/titanic_train.html}. Use the code
+below to access the data.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(titanic)}
+\FunctionTok{data}\NormalTok{(}\StringTok{"titanic\_train"}\NormalTok{)}
+\FunctionTok{names}\NormalTok{(titanic\_train)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  [1] "PassengerId" "Survived"    "Pclass"      "Name"        "Sex"        
+##  [6] "Age"         "SibSp"       "Parch"       "Ticket"      "Fare"       
+## [11] "Cabin"       "Embarked"
+\end{verbatim}
+
+\subsection{Question 10}\label{question-10}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Remove missing values from the variables \texttt{Fare} and
+  \texttt{Age} and create a new dataset \texttt{new\_TitanicSurvived3}.
+  Create a new variable, \texttt{Age\_adjusted\_risk}, based the
+  equation below. \[
+  \mathrm{Age\_adjusted\_risk} = \frac{(0.5 \times \mathrm{Fare} + 0.3 \times \mathrm{Age} + 0.2 \times \mathrm{Pclass})^{2}}{\mathrm{Age}}.
+  \] Caculate the mean of the variable \texttt{Age\_adjusted\_risk} by
+  survival status (the variable \texttt{Survived}) and produce the table
+  below.
+\item
+  Produce the Figure 10.1.
+\item
+  Use a two sample t-test of the age adjusted risk (defined in Question
+  10.1) across the Survived groups (the variable \texttt{Survived}).
+\end{enumerate}
+
+\subsubsection{Solution Q10.1}\label{solution-q10.1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(titanic)}
+\FunctionTok{library}\NormalTok{(dplyr)}
+
+\FunctionTok{data}\NormalTok{(}\StringTok{"titanic\_train"}\NormalTok{)}
+
+\NormalTok{titanic10 }\OtherTok{\textless{}{-}}\NormalTok{ titanic\_train }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(Survived, Fare, Age, Pclass) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(Fare), }\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(Age), }\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(Pclass))}
+
+\NormalTok{titanic10 }\OtherTok{\textless{}{-}}\NormalTok{ titanic10 }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{Age\_adjusted\_risk =}\NormalTok{ ((}\FloatTok{0.5} \SpecialCharTok{*}\NormalTok{ Fare }\SpecialCharTok{+} \FloatTok{0.3} \SpecialCharTok{*}\NormalTok{ Age }\SpecialCharTok{+} \FloatTok{0.2} \SpecialCharTok{*}\NormalTok{ Pclass)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{) }\SpecialCharTok{/}\NormalTok{ Age)}
+
+\NormalTok{titanic10 }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(Survived) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarize}\NormalTok{(}\AttributeTok{mean\_Age\_adjusted\_risk =} \FunctionTok{mean}\NormalTok{(Age\_adjusted\_risk, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ungroup}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 2 x 2
+##   Survived mean_Age_adjusted_risk
+##      <int>                  <dbl>
+## 1        0                   34.4
+## 2        1                  114.
+\end{verbatim}
+
+\subsubsection{Solution Q10.2}\label{solution-q10.2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggplot2)}
+
+\FunctionTok{ggplot}\NormalTok{(titanic10, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(Survived), }\AttributeTok{y =}\NormalTok{ Age\_adjusted\_risk, }\AttributeTok{fill =} \FunctionTok{factor}\NormalTok{(Survived))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"0"} \OtherTok{=} \StringTok{"gold"}\NormalTok{, }\StringTok{"1"} \OtherTok{=} \StringTok{"purple"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}\AttributeTok{breaks =} \FunctionTok{seq}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{10}\NormalTok{, }\AttributeTok{by =} \FloatTok{2.5}\NormalTok{)) }\SpecialCharTok{+}   
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{"Survived"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Age\_adjusted\_risk"}\NormalTok{, }\AttributeTok{fill =} \StringTok{"Survived"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{R_second_exam_2425_Part2_V3c_files/figure-latex/unnamed-chunk-35-1.pdf}
+
+\subsubsection{Solution Q10.3}\label{solution-q10.3}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{t.test}\NormalTok{(Age\_adjusted\_risk }\SpecialCharTok{\textasciitilde{}} \FunctionTok{factor}\NormalTok{(Survived), }\AttributeTok{data =}\NormalTok{ titanic10, }\AttributeTok{var.equal =} \ConstantTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Welch Two Sample t-test
+## 
+## data:  Age_adjusted_risk by factor(Survived)
+## t = -2.9446, df = 343.15, p-value = 0.003455
+## alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+## 95 percent confidence interval:
+##  -132.3183  -26.3389
+## sample estimates:
+## mean in group 0 mean in group 1 
+##        34.42385       113.75243
+\end{verbatim}
+
+\subsection{Question 11}\label{question-11}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Create a new dataset called \texttt{titanic\_clean} by removing
+  observations with missing values and define a new variable called
+  \texttt{AgeGroup} as follows;
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  ``Child'' : for Age \textless{} 13
+\item
+  ``Teen'' :for Age between 13 and 19
+\item
+  ``Adult'' : for Age between 20 and 59
+\item
+  ``Senior'' : for Age 60 and above
+\end{itemize}
+
+How many passengers are in each age group?
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  Create a new data frame \texttt{age\_survival} containing the survival
+  rate for each combination of \texttt{AgeGroup} and \texttt{Pclass}.
+\item
+  Produce Figure 11.1, a heatmap showing the survival rate by
+  \texttt{AgeGroup} and \texttt{Pclass}, use geom\_tile() and a gradient
+  fill.
+\item
+  Produce the table below that shows the distribution of the variable
+  \texttt{AgeGroup} across the levels of the variable \texttt{Survived}.
+\item
+  Change the levels of the variable \texttt{Survived} from \(0\) and
+  \(1\) to ``No'' and ``Yes''. In the table above, the variable
+  \texttt{AgeGroup} is not in order. Chance the order in the table above
+  so the first category will be \texttt{Child} following by
+  \texttt{Teen}, \texttt{Adult} and \texttt{Senior} and re-produce the
+  table.
+\item
+  Use a \(\chi^{2}\) test to test the hypothesis that the variable
+  \texttt{AgeGroup} and \texttt{Survived} are independent.
+\end{enumerate}
+
+\subsubsection{Solution 11.1}\label{solution-11.1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(dplyr)}
+
+\NormalTok{titanic\_clean }\OtherTok{\textless{}{-}}\NormalTok{ titanic\_train }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(Survived, Pclass, Age) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(Survived), }\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(Pclass), }\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(Age)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{AgeGroup =} \FunctionTok{case\_when}\NormalTok{(}
+\NormalTok{      Age }\SpecialCharTok{\textless{}} \DecValTok{13} \SpecialCharTok{\textasciitilde{}} \StringTok{"Child"}\NormalTok{,}
+\NormalTok{      Age }\SpecialCharTok{\textgreater{}=} \DecValTok{13} \SpecialCharTok{\&}\NormalTok{ Age }\SpecialCharTok{\textless{}=} \DecValTok{19} \SpecialCharTok{\textasciitilde{}} \StringTok{"Teen"}\NormalTok{,}
+\NormalTok{      Age }\SpecialCharTok{\textgreater{}=} \DecValTok{20} \SpecialCharTok{\&}\NormalTok{ Age }\SpecialCharTok{\textless{}=} \DecValTok{59} \SpecialCharTok{\textasciitilde{}} \StringTok{"Adult"}\NormalTok{,}
+\NormalTok{      Age }\SpecialCharTok{\textgreater{}=} \DecValTok{60} \SpecialCharTok{\textasciitilde{}} \StringTok{"Senior"}
+\NormalTok{    ) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{factor}\NormalTok{(}\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Child"}\NormalTok{, }\StringTok{"Teen"}\NormalTok{, }\StringTok{"Adult"}\NormalTok{, }\StringTok{"Senior"}\NormalTok{))}
+\NormalTok{  )}
+
+\NormalTok{titanic\_clean }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{count}\NormalTok{(AgeGroup)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   AgeGroup   n
+## 1    Child  69
+## 2     Teen  95
+## 3    Adult 524
+## 4   Senior  26
+\end{verbatim}
+
+\subsubsection{Solution 11.2}\label{solution-11.2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{age\_survival }\OtherTok{\textless{}{-}}\NormalTok{ titanic\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(AgeGroup, Pclass) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarize}\NormalTok{(}\AttributeTok{survival\_rate =} \FunctionTok{mean}\NormalTok{(Survived }\SpecialCharTok{==} \DecValTok{1}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{), }\AttributeTok{.groups =} \StringTok{"drop"}\NormalTok{)}
+
+\NormalTok{age\_survival}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 12 x 3
+##    AgeGroup Pclass survival_rate
+##    <fct>     <int>         <dbl>
+##  1 Child         1         0.75 
+##  2 Child         2         1    
+##  3 Child         3         0.417
+##  4 Teen          1         0.824
+##  5 Teen          2         0.5  
+##  6 Teen          3         0.267
+##  7 Adult         1         0.676
+##  8 Adult         2         0.418
+##  9 Adult         3         0.198
+## 10 Senior        1         0.294
+## 11 Senior        2         0.25 
+## 12 Senior        3         0.2
+\end{verbatim}
+
+\subsubsection{Solution 11.3}\label{solution-11.3}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggplot2)}
+
+\FunctionTok{ggplot}\NormalTok{(age\_survival, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ AgeGroup, }\AttributeTok{y =} \FunctionTok{factor}\NormalTok{(Pclass), }\AttributeTok{fill =}\NormalTok{ survival\_rate)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_tile}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_gradientn}\NormalTok{(}
+    \AttributeTok{colours =} \FunctionTok{c}\NormalTok{(}\StringTok{"red"}\NormalTok{, }\StringTok{"orange"}\NormalTok{, }\StringTok{"green"}\NormalTok{),}
+    \AttributeTok{limits =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{),}
+    \AttributeTok{breaks =} \FunctionTok{seq}\NormalTok{(}\FloatTok{0.2}\NormalTok{, }\FloatTok{1.0}\NormalTok{, }\AttributeTok{by =} \FloatTok{0.2}\NormalTok{),  }
+    \AttributeTok{name =} \StringTok{"SurvivalRate"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{R_second_exam_2425_Part2_V3c_files/figure-latex/unnamed-chunk-39-1.pdf}
+
+\subsubsection{Solution 11.4}\label{solution-11.4}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{with}\NormalTok{(titanic\_clean, }\FunctionTok{table}\NormalTok{(AgeGroup, Survived))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##         Survived
+## AgeGroup   0   1
+##   Child   29  40
+##   Teen    56  39
+##   Adult  320 204
+##   Senior  19   7
+\end{verbatim}
+
+\subsubsection{Solution 11.5}\label{solution-11.5}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{titanic\_clean2 }\OtherTok{\textless{}{-}}\NormalTok{ titanic\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{Survived =} \FunctionTok{factor}\NormalTok{(}\FunctionTok{ifelse}\NormalTok{(Survived }\SpecialCharTok{==} \DecValTok{1}\NormalTok{, }\StringTok{"Yes"}\NormalTok{, }\StringTok{"No"}\NormalTok{), }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"No"}\NormalTok{, }\StringTok{"Yes"}\NormalTok{)),}
+    \AttributeTok{AgeGroup =} \FunctionTok{factor}\NormalTok{(AgeGroup, }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Teen"}\NormalTok{, }\StringTok{"Adult"}\NormalTok{, }\StringTok{"Senior"}\NormalTok{, }\StringTok{"Child"}\NormalTok{))}
+\NormalTok{  )}
+
+\FunctionTok{table}\NormalTok{(}\AttributeTok{AgeGroup =}\NormalTok{ titanic\_clean2}\SpecialCharTok{$}\NormalTok{AgeGroup, }\AttributeTok{Survived =}\NormalTok{ titanic\_clean2}\SpecialCharTok{$}\NormalTok{Survived)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##         Survived
+## AgeGroup  No Yes
+##   Teen    56  39
+##   Adult  320 204
+##   Senior  19   7
+##   Child   29  40
+\end{verbatim}
+
+\subsubsection{Solution 11.6}\label{solution-11.6}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tab\_11 }\OtherTok{\textless{}{-}} \FunctionTok{with}\NormalTok{(titanic\_clean2, }\FunctionTok{table}\NormalTok{(AgeGroup, Survived))}
+\FunctionTok{chisq.test}\NormalTok{(tab\_11)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Pearson's Chi-squared test
+## 
+## data:  tab_11
+## X-squared = 11.262, df = 3, p-value = 0.01039
+\end{verbatim}
+
+\end{document}

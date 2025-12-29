@@ -1,0 +1,23 @@
+---
+title: "exar"
+output: html_document
+date: "2025-10-23"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+galton <- read.delim("C:/Users/fihirwe/Downloads/galton.tab", stringsAsFactors=TRUE)
+head(galton)
+```
+
+```{r}
+family_model <- lm(father~mother, data = galton)
+summary(family_model)
+```
+```{r}
+
+```
+

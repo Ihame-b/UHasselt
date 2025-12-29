@@ -1,0 +1,654 @@
+---
+title: 'Programming in R: Solutions for the exam part 2 (13/01/2025)'
+output:
+  word_document: default
+  pdf_document: 
+     latex_engine: lualatex
+  html_document: default
+subtitle: Jean Bosco ISHIMWE
+---
+
+
+# Part 1 : the <tt>Hitters</tt> data
+
+For the analysis of this part we use the data <tt>Hitters</tt> which is
+a part of the R package <tt>ISLR</tt>. This is the major league baseball
+data from the 1986 and 1987 seasons. More information can be found in
+<https://rdrr.io/cran/ISLR/man/Hitters.html>. The code below can be used
+to access the data
+
+```{r}
+library(ISLR)
+data(Hitters)
+names(Hitters)
+```
+
+## Question 1
+
+In this question we focus on the <tt>Hitters</tt> dataset without the
+missing values (complete case analysis).
+
+1.  Define a new data frame in which you include observations from League
+    A (the variable <tt>League</tt>) with salary higher than 450 (the
+    variable <tt>Salary</tt>). The new dataframe should include the
+    following variables: <tt>Salary</tt>, <tt>Runs</tt>, and
+    <tt>Division</tt>. Print the first 6 observations in the data frame.
+
+2.  Sort the data created in Question 1.1 according to the
+    <tt>salary</tt>, print the players with the top 5 salaries.
+
+3.  In the data frame created in Question 1.1 all the information about
+    a player appears in one line. Change the data structure and create a
+    new data frame which contains the same observations but the
+    information for each player appears in 4 lines, each lines consists
+    of information about one variable. Print the first 3 players (i.e.
+    12 lines) in the new data frame.
+
+4.  Define a new variable: $$Ratio_{i}=\frac{Salary_{i}}{Runs_{i}}$$ and
+    produce the boxplot in Figure 1.1.
+
+5.  Remove the outlier (with Ratio \> 400) in the "W" Division and
+    produce Figure 1.2.
+
+### Solution 1.1
+
+```{r}
+
+hitters_filtered <- na.omit(Hitters)
+new_df <- subset(hitters_filtered, 
+                 League == "A" & Salary > 450,
+                 select = c("Salary", "Runs", "Division"))
+
+head(new_df)
+
+
+```
+
+
+### Solution 1.2
+```{r}
+
+sorted_df <- new_df[order(-new_df$Salary), ]
+head(sorted_df, 5)
+
+```
+
+
+### Solution 1.3
+
+```{r}
+library(tidyr)
+long_df <- pivot_longer(
+  transform(new_df, 
+           Salary = as.character(Salary),
+           Runs = as.character(Runs),
+           Division = as.character(Division)),
+  cols = everything(),
+  names_to = "Variable",
+  values_to = "Value"
+)
+
+head(long_df, 9)
+```
+
+
+### Solution 1.4
+
+```{r}
+library(dplyr)
+
+Hitters<-Hitters%>%
+  mutate(Ratio = Salary/Runs)
+
+ggplot(data = Hitters, aes(x=Division, y= Ratio))+ 
+  geom_boxplot() +
+  theme_minimal()
+```
+
+
+### Solution 1.5
+```{r}
+
+Hitters_clean <- Hitters %>%
+  filter(!(Division == "W" & Ratio > 400))
+
+library(ggplot2)
+
+ggplot(Hitters_clean, aes(x = Ratio, fill = Division)) +
+  geom_density(alpha = 0.5) +
+  labs(title = "Density Plot of Ratio by Division", x = "Ratio", y = "Density") +
+  theme_minimal()
+
+```
+
+
+## Question 2
+
+For this question we use the <tt>Hitters</tt> without missing values.
+
+1.  Produce Figure 2.1 which shows the Number of hits during the
+    player's career (the variable <tt>CHits</tt>) versus the Number of
+    home runs during the player's career (the variable <tt>HmRun</tt>)
+    by the levels of the factor <tt>Division</tt> colored by the factor
+    <tt>League</tt> with a regression line.
+
+2.  Produce Figure 2.2, which is the same as Figure 2.1 but with a
+    dynamic feature that can be used to identify the salary of each
+    player in the plot. Note that you need to look at the HTML file of
+    the exam to see the plot. This figure should be included ONLY in the
+    HTML output (and not in the PDF).
+
+### Solution 2.1
+```{r}
+
+library(ggplot2)
+library(dplyr)
+
+
+ggplot(data = Hitters, aes(x = CHits, y = HmRun, color = League)) +
+  geom_point(alpha = 0.7) + 
+  geom_smooth(method = "lm", se = FALSE, linetype = "dashed") + 
+  facet_wrap(~ Division) + 
+  labs(
+    title = "CHits vs HmRun by Division and League",
+    x = "CHits",
+    y = "HmRun"
+  ) +
+  theme_minimal()
+
+```
+
+### Solution 2.2
+
+
+```{r}
+
+library(plotly)
+
+p<-ggplot(data = Hitters, aes(x= CHits, y= HmRun, color = League)) + geom_point(aes(text = paste("Salary:", Salary)))+ geom_smooth(method = lm, se=FALSE, linetype = 'dashed') + facet_wrap(~Division) + theme_minimal()
+
+ggplotly(p, tooltip = 'text')
+interactive_plot <- ggplotly(p, tooltip = "text")
+
+htmlwidgets::saveWidget(interactive_plot, "Figure2.2.html")
+
+```
+
+
+# Part 2: the external <tt>opt</tt> datasets (Q3-Q5)
+
+In this section, we focus on 3 **external** Excel files that contain
+data of Obstetrics and Periodontal Therapy. The external files are
+available online in BB. Description of each variable can be seen in
+<https://rdrr.io/cran/medicaldata/man/opt.html>. To access the datasets
+<tt>opt1</tt>, <tt>opt2</tt> and <tt>opt3</tt>, these Excel files first
+need to be imported to R. This means that you need to read these
+external files to R. If you do not know how to do it you can look at
+<https://datatofish.com/import-excel-r/>. \newline
+
+The datasets <tt>opt1</tt> and <tt>opt2</tt> contain the same
+information about different trial participants (i.e., different
+subjects), while the dataset <tt>opt3</tt> contains additional
+information about the medical condition (disease) of the participants.
+Variables names for all datasets are given below.
+
+## Question 3
+
+In this question we focus on the dataset <tt>opt3</tt>.
+
+1.  In the <tt>opt3</tt> dataset, the variable <tt>Diabetes</tt> is
+    recorded as "Yes" and "No" while the variable <tt>Hypertension</tt>
+    as "Y" and "N" (see the panel below). Replace values of
+    <tt>Hypertension</tt> from "Y" into "Yes" and "N" into "No".
+
+2.  Produce a $2 \times 2$ table for **Hypertension X Diabetes** and
+    based on this table, produce Figure 3.1 which shows the proportion
+    of observations in each combination of Hypertension and Diabetes.
+
+3.  Use the R function <tt>prop.test()</tt> to test the hypothesis that
+    the proportion of Hypertension among the subjects with Diabetes is
+    equal to the proportion of Hypertension among the subjects without Diabetes (2-sample test for equality of proportions).
+
+### Solution 3.1
+```{r}
+
+library(readxl)
+
+opt1 <- read_excel("C:\\Users\\user\\Desktop\\JeanBosco_ISHIMWE_Exam_2_R\\opt1.xlsx") 
+opt2 <- read_excel("C:\\Users\\user\\Desktop\\JeanBosco_ISHIMWE_Exam_2_R\\opt2.xlsx") 
+opt3 <- read_excel("C:\\Users\\user\\Desktop\\JeanBosco_ISHIMWE_Exam_2_R\\opt3.xlsx")
+names(opt1)
+names(opt2)
+names(opt3)
+
+
+opt3 <- opt3 %>%
+  mutate(Hypertension = ifelse(Hypertension == "Y", "Yes", 
+                         ifelse(Hypertension == "N", "N", Hypertension)))
+
+head(opt3)
+
+
+```
+
+
+### Solution 3.2
+```{r}
+conting  <- table(opt3$Hypertension, opt3$Diabetes)
+proportions <- prop.table(contingency_table)
+
+df_proportions <- as.data.frame(proportions)
+
+custom_labels <- c("Hyper.-N/Diab.-N", "Hyper.-N/Diab.-Y", "Hyper.-Y/Diab.-N", "Hyper.-Y/Diab.-Y")
+
+ggplot(df_proportions, aes(x = interaction(Var1, Var2), y = Freq, fill = interaction(Var1, Var2))) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = Freq, 3), vjust = -0.5) +
+  labs(x = "name", y = "value") +
+  scale_x_discrete(labels = custom_labels) +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1), legend.position = "none") +
+  scale_y_continuous(limits = c(0, 1))
+
+```
+
+
+### Solution 3.3
+
+## Question 4
+
+1.  For each of the three datasets that you imported to R, how many
+    observations and variables are included in the dataset?
+
+2.  Merge the datasets <tt>opt1</tt>, <tt>opt2</tt> and <tt>opt3</tt>
+    and include all participants from the datasets <tt>opt1</tt> and
+    <tt>opt2</tt>. How many observations (lines) and variables (columns)
+    there are in the merged dataset?
+
+3.  For the merged dataset, count the missing data in each variable and
+    remove them.
+
+4.  Produce the Figure 4.1 and Figure 4.2 below and calculate the
+    correlation between <tt>BMI</tt> and <tt>Birthweight</tt> for
+    individuals from group C and individuals from group T (for each
+    group separately), you can make the section based on the variable
+    <tt>Group</tt>.
+
+5.  Use the merged data that you created in Question 4.3 to create a new
+    data frame for all individuals older then 25 years old. How many
+    observations are included in the new dataset? Produce Figure 4.3 for
+    the new data which presents the Age Vs. Birthweight for each level
+    of Diabetes colored by education level.
+
+6.  Use the merged data that you created in Question 4.3. Fit a linear regression model which includes the effect of the treatment group (the variable <tt>Group</tt>), hypertension and diabetes on the birth weight.
+
+7.  Use the merged data that you created in Question 4.3 to create a new
+    data frame for all individuals participated in the Intervention
+    group (the variable <tt>Group)</tt> with category T from Enrollment
+    Center (the variable <tt>Clinic</tt>): Harlem Hospital (NY). For
+    selection, you can use the variable <tt>Clinic</tt>.
+
+8.  Produce Figure 4.4, to visualize the infant birth weight at time of
+    birth of each participant.
+
+9.  Highlight participants who had chronic hypertension at baseline (the
+    variable <tt>Hypertension</tt>) with different color as shown in
+    Figure 4.5
+
+### Solution 4.1
+```{r}
+
+dim(opt1)
+dim(opt2)
+dim(opt3)
+
+```
+
+
+### Solution 4.2
+```{r}
+
+merged_1_2 <- merge(opt1, opt2, all=TRUE)
+
+final_merged <- merge(merged_1_2, opt3, all.x=TRUE)
+
+dim(final_merged)
+
+```
+
+
+### Solution 4.3
+
+```{r}
+
+colSums(is.na(final_merged))
+clean_data <- na.omit(final_merged)
+dim(clean_data)
+
+```
+
+
+### Solution 4.4
+
+```{r}
+
+cor_C <- cor(subset(final_merged, Group == "C")$BMI, 
+            subset(final_merged, Group == "C")$Birthweight)
+cor_T <- cor(subset(final_merged, Group == "T")$BMI, 
+            subset(final_merged, Group == "T")$Birthweight)
+library(ggplot2)
+
+ggplot(final_merged, aes(x = BMI, y = Birthweight, color = as.factor(Group))) +
+  geom_point() 
+  labs(x = "BMI", y = "Birthweight", color = "Group") +
+  theme_minimal()
+
+
+```
+
+
+### Solution 4.5
+
+```{r}
+ggplot(final_merged, aes(x = BMI, y = Birthweight)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = TRUE, color = "blue") +
+  facet_wrap(~ Group)
+  
+```
+```{r}
+ggplot(final_merged, aes(x = BMI, y = Birthweight, color = as.factor(Education))) +
+  geom_point() 
+  labs(x = "BMI", y = "Birthweight", color = "Group") +
+  theme_minimal()
+```
+
+
+
+### Solution 4.6
+```{r}
+fit_lm<- lm(Birthweight ~ Group + Hypertension + Diabetes, data =final_merged )
+summary(fit_lm)
+
+
+```
+
+
+### Solution 4.7
+```{r}
+
+
+```
+
+
+### Solution 4.8
+```{r}
+
+```
+
+
+### Solution 4.9
+
+## Question 5
+
+For this question, use the merged dataset that was created in Question
+4.3
+
+1.  The table below presents the summary statistics (mean, standard
+    deviation, median, minimum, maximum, sample size) of the variables
+    <tt>Birthweight</tt> by group (<tt>Group</tt>). Produce the same
+    table.
+
+2.  Write a function that received as an input a dataset <tt>data1</tt>,
+    a numerical variable name <tt>x</tt>, a factor <tt>z</tt> and
+    produces as an output the table of the summary statistics in
+    presented in Question 5.1. Apply this function for the variables
+    <tt>Age</tt> from the dataset <tt>opt1</tt> and the variable
+    <tt>Birthweight</tt> of the dataset that you used in Question 5.1.
+    For both, the factor should be (<tt>Group</tt>).
+
+### Solution 5.1
+
+### Solution 5.2
+
+# Part 3: the <tt>Boston</tt> data
+
+In this part of the exam, the questions are focused on the
+<tt>Boston</tt> dataset which is a part of the <tt>MASS</tt> R package.
+To access the data you need to install the package. More information can
+be found in <https://www.statology.org/boston-dataset-r/>. Use the code
+below to access the data.
+
+```{r, warning=FALSE, message=FALSE}
+library(MASS)
+data(Boston)
+names(Boston)
+```
+
+## Question 6
+
+1.  In this question we use the average crime rate (the variable
+    <tt>crime</tt>) and the proportion of residential land zoned for
+    lots over 25,000 sq.ft. (the variable <tt>zn</tt>). Define a new data
+    frame which includes all observations for which <tt>zb</tt> is above
+    zero. How many observations are included in the new data frame?
+
+2.  Use the data frame that was created in Question 6.1, and define the
+    following variables:
+
+$$logzn=\mbox{log}(zv)$$ $$logcrime=\mbox{log}(crim)$$
+
+Produce Figure 6.1.
+
+3.  Define a new categorical variable (`tax_cat`) in the data frame that
+    was created in Question 6.1. The categorical variable takes the
+    value of "LOW" for observations with the variable <tt>tax</tt>
+    smaller than 275 and "HIGH" otherwise. Calculate the correlation
+    between the variables <tt>logzn</tt> and <tt>logcrim</tt> across the
+    levels of the categorical variable and produce the output below.
+
+4.  Produce Figure 6.2
+
+5.  Fit (using the function <tt>lm</tt>) the linear regression model
+    that is plotted in Figure 6.2. Print the parameter estimates for the
+    fitted model.
+
+### Solution 6.1
+
+```{r}
+
+boston_filtered <- Boston[Boston$zn > 0, ]
+num_obs <- nrow(boston_filtered)
+num_obs
+summary(boston_filtered$zn)
+table(Boston$zn)
+table(boston_filtered$zn)
+```
+
+
+
+### Solution 6.2
+```{r}
+
+data(Boston)
+boston_filtered <- Boston[Boston$zn > 0, ]
+
+boston_filtered$logzn <- log(boston_filtered$zn)
+boston_filtered$logcrime <- log(boston_filtered$crim)
+
+ggplot(boston_filtered, aes(x = logzn, y = logcrime)) +
+  geom_point(size = 1) +  
+  labs(
+    title = "Scatterplot of logcrime vs logzn",
+    x = "logzn",
+    y = "logcrime"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid.minor = element_line(color = "gray90"),
+    panel.grid.major = element_line(color = "gray90"),
+    panel.background = element_rect(fill = "white"),
+    plot.title = element_text(hjust = 0.5)  
+  ) +
+  scale_y_continuous(limits = c(-5, 0)) +
+  scale_x_continuous(limits = c(2.5, 4.5))
+```
+
+
+### Solution 6.3
+```{r}
+
+library(tibble)
+
+data(Boston)
+boston_filtered <- Boston[Boston$zn > 0, ]
+
+boston_filtered$logzn <- log(boston_filtered$zn)
+boston_filtered$logcrime <- log(boston_filtered$crim)
+
+boston_filtered$tax_cat <- ifelse(boston_filtered$tax < 275, "LOW", "HIGH")
+correlations <- boston_filtered %>%
+  group_by(tax_cat) %>%
+  summarize(correlation = round(cor(logzn, logcrime), 3)) %>%
+  arrange(desc(tax_cat))  
+correlations
+
+```
+
+
+### Solution 6.4
+```{r}
+
+data(Boston)
+boston_filtered <- Boston[Boston$zn > 0, ]
+
+boston_filtered$logzn <- log(boston_filtered$zn)
+boston_filtered$logcrime <- log(boston_filtered$crim)
+boston_filtered$tax_cat <- ifelse(boston_filtered$tax < 275, "LOW", "HIGH")
+
+# Create the scatterplot
+ggplot(boston_filtered, aes(x = logzn, y = logcrime, color = tax_cat)) +
+  geom_point(size = 1.5, alpha = 0.7) +  
+  geom_smooth(method = "lm", 
+             se = FALSE,    
+             linetype = "dashed") +  # Dashed lines
+  scale_color_manual(values = c("HIGH" = "#FFB6C1", "LOW" = "#00CED1")) + 
+  labs(
+    x = "logzn",
+    y = "logcrime",
+    color = "tax_cat"  # Legend title
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid.minor = element_line(color = "gray90"),
+    panel.grid.major = element_line(color = "gray90"),
+    panel.background = element_rect(fill = "white"),
+    legend.position = "right"
+  ) +
+  scale_y_continuous(limits = c(-5, 0)) +
+  scale_x_continuous(limits = c(2.5, 4.5))
+
+```
+
+
+### Solution 6.5
+
+## Question 7
+
+1.  Produce Figure 7.1. Note that the horizontal dashed line is for the
+    variable <tt>medv</tt> = 20.
+
+2.  Define a categorical variable, `dis_cat` that take the values of
+    "Low" and 'High" for observation below and above the median of the
+    variable <tt>dis</tt>. Produce Figure 7.2. Note that the smoothers
+    in the figure are LOESS lines.
+
+3.  For this question, you need to look at the HTML file. Using the
+    output created in Question 7.2 create an animated plot, shown in
+    Figure 7.3, to visualize the relationship between <tt>lstat</tt>,
+    <tt>rm</tt>, and <tt>medv</tt> varibales. Use the <tt>gganimate</tt>
+    package to animated the plot. Color the plot by `dis_cat` with High
+    and Low values based on the median value of <tt>dis</tt> variable,
+    and a horizontal dashed line at <tt>medv = 20</tt>. Include Figure
+    7.3 ONLY in the HTML version of the exam.
+
+### Solution 7.1
+
+### Solution 7.2
+
+### Solution 7.3
+
+
+## Question 8
+
+1.  Create a cumulative distribution function (CDF) plot shown in Figure
+    8.1 to compare the distributions of <tt>medv</tt>, <tt>lstat</tt>,
+    and <tt>crim</tt> variables. The CDF function can be produced using
+    the R function `stat_ecdf` in <tt>ggplots</tt>.
+
+### Solution 8.1
+
+
+# Part 4: the <tt>PimaIndiansDiabetes2</tt> data
+
+In this part of the exam, the questions are focused on the
+<tt>PimaIndiansDiabetes2</tt> dataset which is a part of the
+<tt>mlbench</tt> R package. To access the data you need to install the
+package. More information about the dataset and variables can be found
+in
+<https://search.r-project.org/CRAN/refmans/mlbench/html/PimaIndiansDiabetes.html>.
+Use the code below to access the data.
+
+```{r, warning=FALSE, message=FALSE}
+library(mlbench)
+library(dplyr)
+data(PimaIndiansDiabetes2)
+names(PimaIndiansDiabetes2)
+```
+
+## Question 9
+
+Using the original <tt>PimaIndiansDiabetes2</tt> dataset, create a new
+dataset `data_diabetes` without missing data in diabetes
+variables only. 
+
+1. How many variables are in the new dataset?
+
+2.  Create the table showing <tt>diabetes</tt> occurrences of across the diabetes factor level with columns; <tt>diabetes status</tt>, <tt>n</tt>,
+    and <tt>percentage</tt>. Note that the variable <tt>percentage</tt> is the frequency divided by the total times 100. Sort the data according to the frequency of the category. The sorting data is shown below. Produce an identical table (see the output below).
+
+3.  Produce the Figure 9.1 below.
+
+4. Using the data frame created in Question 9.2, create two new variables: (1) the cumulative sum of the percentage and (2), a variable <tt>ypos</tt> given by
+
+    $$ypos = \text{cumulative sum of percentage} - 0.5 \times \text{percentage}.$$
+    
+Add the two variables to the data frame created in Question 9.2 and print the data (as shown below)
+
+5.  Plot the pie-chart in Figure 9.2 below, using the data created in
+    Question 9.4. Note that the text next to the pie appears in the middle of the category (hint: use the variable  <tt>ypos</tt> for the text location).
+
+6. For the `PimaIndiansDiabetes2` dataset:  create a new categorical variable, <tt>DBP</tt>,  which takes the value of “`LOW`” and “`HIGH`” when the Diastolic blood pressure (the variable <tt>pressure</tt>) is below and above the value 64, respectively. Add the variable to the dataset.
+\newline
+Write a R function that receives as an input a `dataset` and a name of a `categorical` variable from the data. The function should produce as an output a `frequency` table for the categorical variable (with `count` and `percentage`) and a pie plot for the frequencies with the text of the percentage. The user should be able to control the colors of the categories (hint: add an argument for the colors in the function).
+\newline
+Apply the function that you wrote to the `PimaIndiansDiabetes2` dataset and the categorical variable: <tt>DBP</tt>. The output of your function should be the panel below and Figure 9.3. 
+
+Hint: For the R function, use the code from Q9.1-Q9.4. You can choose any color that you wish for the pie plot. 
+
+7. Illustrate how you can change the color using your function. Hint: produce similar plot to Figure 9.4.
+
+### Solution 9.1
+
+### Solution 9.2
+
+### Solution 9.3
+
+### Solution 9.4
+
+### Solution 9.5
+
+### Solution 9.6
+
+### Solution 9.7
+

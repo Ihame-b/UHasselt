@@ -1,0 +1,25 @@
+---
+title: "Exercise1_ggplot_plotly_gganimation"
+output: html_document
+date: "2025-11-04"
+---
+
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+```{r}
+
+#Exercise1
+#Use data1 to visualize the daily confirmed cases in Belgium over time with a colored line. Also make sure all months (with year) appear on the x-axis and give the graph a title.
+
+#Data: data1
+#Variables of interest:date,confirmed_daily,administrative_area_level_1
+#Functions/tips: geom_line, scale_x_date,geom_smooth
+
+library(ggplot2)
+
+
+```
+

@@ -1,0 +1,1189 @@
+---
+title: 'Programming in R: exam part 1 (December 2025)'
+output:
+  pdf_document:
+    keep_tex: true
+  word_document: default
+  html_document: default
+always_allow_html: true
+subtitle: Your name 
+---
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+
+# Part 1 : the <tt>Credit</tt> data
+
+For the analysis of this part we use the credit card balance data, <tt>Credit</tt>, which is a part of the R package <tt>ISLR</tt>. More information can be found in https://rdrr.io/cran/ISLR/man/Credit.html. The code below can be used to access the data
+
+```{r, warning=FALSE, message=FALSE}
+library(ISLR)
+data(Credit)
+names(Credit)
+```
+
+## Question 1 
+
+For the anlaysis in this question, we use only the female. Use the variable gender (the variable <tt>Gender</tt>) to select the observations.
+
+### Solution Q1.1
+#### Create a new data frame, <tt>Credit1</tt>, that contains only the female. How many observations are included?
+
+```{r}
+Credit1 <- subset(Credit, Gender == "Female") 
+# Creates a new data frame called Credit1
+# It give me only the observations where Gender is "Female"
+
+nrow(Credit1) 
+# Counts and returns the number of observations (rows) in the Credit1 data frame.
+```
+
+### Solution Q1.2
+#### Calculate the mean of of the variable "average credit card balance in USD" (the variable <tt>Balance</tt> for students and non students (the variable <tt>Student</tt>). Produce the table below.
+ 
+```{r}
+aggregate(Balance ~ Student, data = Credit1, mean)
+# Calculates the mean credit card balance (Balance)
+# separately for students and non-students
+# within the female-only dataset
+
+# where
+
+#Credit1$Balance → the credit card balances (numeric)
+#Credit1$Student → grouping variable (Yes / No)
+#mean → function applied to each group
+
+#option2
+library(dplyr)
+Credit1 %>%
+  group_by(Student) %>%         # Group by student status
+  summarise(
+    mean_balance = mean(Balance) # Mean balance per group
+  )
+
+
+```
+
+### Solution Q1.3
+#### Test if the mean average credit card balance in USD is equal for students and non students using a two-sample t-test. Assume equal variance.
+
+```{r}
+t.test(Balance ~ Student,
+       data = Credit1,
+       var.equal = TRUE)
+# Performs a two-sample t-test comparing mean Balance
+# between students and non-students
+# Assumes equal variances, as specified
+```
+
+### Solution Q1.4
+####Produce Figure 1.1. Note that the points in red are the sample means.
+
+```{r}
+library(ggplot2) 
+ggplot(Credit1, aes(Student, Balance)) +  # X=Student, Y=Balance
+  geom_boxplot() +                        # Boxplot
+  stat_summary(
+    fun = mean,                           # Add means
+    geom = "point",
+    color = "red",
+    size = 3
+  )
+
+
+```
+
+  
+## Question 2 
+
+Create a new dataset, <tt>Credit2</tt>, in which only observations of **male** with income greater than 45 are included. The following variables should be included in the datasets: <tt>Balance</tt>, <tt>Education</tt>, <tt>Income</tt>, <tt>Rating</tt>, and <tt>Student</tt>. 
+  
+### Solution Q2.1
+#### How many observations are included in the new dataset?
+
+```{r}
+Credit2 <- subset(
+  Credit,
+  Gender == "Male" & Income > 45,
+  select = c(Balance, Education, Income, Rating, Student)
+)
+# Creates a new dataset called Credit2
+# Keeps only observations where:
+#   - Gender is Male
+#   - Income is greater than 45
+# Selects only the specified variables
+
+nrow(Credit2)
+# Returns the number of observations in Credit2
+```
+
+### Solution Q2.2
+#### Sort the new data according to the variable "average credit card balance in USD" (the variable <tt>Balance</tt>). Print the top 10 observations for students and non students.`
+  
+```{r}
+# Separate students and non-students
+Credit2_students <- subset(Credit2, Student == "Yes")
+Credit2_nonstudents <- subset(Credit2, Student == "No")
+
+# Sort each dataset by Balance in descending order
+Credit2_students_sorted <- Credit2_students[order(-Credit2_students$Balance), ]
+Credit2_nonstudents_sorted <- Credit2_nonstudents[order(-Credit2_nonstudents$Balance), ]
+
+# Print the top 10 observations for each group
+head(Credit2_students_sorted, 10)
+head(Credit2_nonstudents_sorted, 10)
+
+#option 2
+Credit2 %>%
+  filter(Student == "Yes") %>%              # Students
+  arrange(desc(Balance)) %>%                # Sort by balance
+  head(10)                                  # Top 10
+
+Credit2 %>%
+  filter(Student == "No") %>%               # Non-students
+  arrange(desc(Balance)) %>%
+  head(10)
+
+```
+  
+  
+  
+### Solution Q2.3
+#### Export the new dataset <tt>Credit2</tt> that was created in Q2.1 as an excel file (and include the data in the output that you submit as your solution for the exam).
+
+```{r}
+# Load the package
+library(writexl)
+
+# Export Credit2 to an Excel file
+write_xlsx(Credit2, path = "Credit2.xlsx")
+
+# Display the dataset in the output
+Credit2
+
+
+```
+
+## Question 3 
+
+
+In this question, we use the credit dataset. 
+
+
+### Solution 3.1
+
+#### Produce the barplot shown in Figure 3.1 that shows the proportion of students and non students for male and female in two panels (one for male and one for female).
+
+```{r}
+
+# Create contingency table
+tab <- table(Credit$Student, Credit$Gender)
+
+# Proportions within gender
+prop_tab <- prop.table(tab, margin = 2)
+
+# Two panels
+par(mfrow = c(1, 2))
+
+# First column (Female)
+barplot(prop_tab[, 1],
+        ylim = c(0, 1),
+        main = colnames(prop_tab)[1],
+        ylab = "Proportion",
+        col = "gray")
+
+# Second column (Male)
+barplot(prop_tab[, 2],
+        ylim = c(0, 1),
+        main = colnames(prop_tab)[2],
+        ylab = "Proportion",
+        col = "gray")
+```
+
+### Solution 3.2
+
+#### Test the hypothesis that the proportions of students among female is equal to the proportion of students among the male.
+
+```{r}
+# Create a contingency table of Student by Gender
+tab <- table(Credit$Student, Credit$Gender)
+
+# Extract number of students (Yes) for each gender
+x <- tab["Yes", ]
+
+# Extract total number of observations for each gender
+n <- colSums(tab)
+
+# Two-sample test for equality of proportions
+prop.test(x = x, n = n)
+
+```
+
+### Solution 3.3
+
+##### Write a function, <tt>student_summary_by_gender()</tt>, that takes as an input: (1) a dataset name, (2) a factor variable name (factor 1) and (3) a factor variable name (factor 2) as an input and return as an output a table (the table is not shown below) with the the proportion of factor 1 across the levels of factor 2.\newline 
+
+```{r}
+# Define the function
+student_summary_by_gender <- function(data, factor1, factor2) {
+  
+  # Ensure the input variables exist in the dataset
+  if (!all(c(factor1, factor2) %in% names(data))) {
+    stop("One or both variables do not exist in the dataset")
+  }
+  
+  # Create a contingency table of factor1 by factor2
+  tab <- table(data[[factor1]], data[[factor2]])
+  
+  # Convert counts to proportions across factor2
+  prop_tab <- prop.table(tab, margin = 2)
+  
+  return(prop_tab)
+}
+
+```
+
+
+Apply the function using <tt>Credit</tt> dataset. Use the <tt>Student</tt> variable as factor 1 and the <tt>Gender</tt> as factor 2.
+
+
+## Question 4 
+
+
+
+3. Use the dataset created in Q4.1 and fit a multiple linear regression model in which the credit rating (the variable <tt>Rating</tt>) is the response variable and the variables <tt>income</tt> and <tt>income_cat</tt> are the predictors: 
+
+$$
+\mathrm{Rating}_i
+= \beta_{0}
++ \beta_{1} \times \mathrm{Income}_i
++ \beta_{2} \times \mathrm{Income\_cat}_i
++ \varepsilon_i.$$
+
+Create a R object that contains the model's coefficients and print the object.
+
+4. Produce Figure 4.1.
+
+5. Produce a normal probability plot (shown in Figure 4.2) for the standardized residuals of the model that was fitted in Q4.3.
+
+### Solution 4.1
+#### Create a new data frame that includes four variables: <tt>Income, Balance</tt>, <tt>Rating</tt> and <tt>Student</tt>. Include in this data frame customers who are: (1) non students and (2) have a balance smaller than 1000. How many observations are included in the data frame?
+
+```{r}
+# Create the new data frame with the required conditions and variables
+Credit4 <- subset(
+  Credit,
+  Student == "No" & Balance < 1000,
+  select = c(Income, Balance, Rating, Student)
+)
+
+# Number of observations in the new data frame
+nrow(Credit4)
+
+```
+
+
+### Solution 4.2
+#### We define a new indicator variable, <tt>income_cat</tt>, that takes the value of 1 is the customer's income is below the income average and the value of sero otherwise. Produce the table below and vizualie the distribution of the variable <tt>income_cat</tt> using a pie chart shown in Figure 4.1.
+
+```{r}
+# Compute the average income
+income_mean <- mean(Credit4$Income)
+
+# Create the indicator variable income_cat
+# 1 if income is below the average, 0 otherwise
+Credit4$income_cat <- ifelse(Credit4$Income < income_mean, 1, 0)
+
+# Produce the table of income_cat
+table(Credit4$income_cat)
+
+# Create a pie chart of income_cat
+pie(table(Credit4$income_cat),
+    labels = c(">= Average", "< Average"),
+    main = " Distribution of income_cat")
+
+
+```
+
+
+### Solution 4.3
+#### Use the dataset created in Q4.1 and fit a multiple linear regression model in which the credit rating (the variable Rating) is the response variable and the variables income and income_cat are the predictors: Ratingi = β0 +β1 ×Incomei +β2 ×Income_cati +εi.Create a R object that contains the model’s coefficients and print the object.
+
+```{r}
+# Fit the multiple linear regression model
+model_q4 <- lm(Rating ~ Income + income_cat, data = Credit4)
+
+# Create an object with the model coefficients
+coef_q4 <- coef(model_q4)
+
+# Print the coefficients
+coef_q4
+
+```
+
+
+### Solution 4.4
+#### ProduceFigure4.1.
+
+```{r}
+plot(Rating ~ Income,
+     data = Credit4,
+     col = Credit4$income_cat + 1,
+     pch = 19,
+     xlab = "Income",
+     ylab = "Credit Rating",
+     main = "Figure 4.1")
+
+legend("topleft",
+       legend = c("Income ≥ Average", "Income < Average"),
+       col = c(1, 2),
+       pch = 19)
+
+```
+
+
+### Solution 4.5
+#### 
+
+```{r}
+# Compute standardized residuals
+std_res <- rstandard(model_q4)
+
+# Normal probability (Q-Q) plot
+qqnorm(std_res,
+       main = "Normal Q-Q Plot")
+qqline(std_res)
+
+```
+
+# Part 2 : the <tt>Credit</tt> data  
+
+## Question 5  
+  
+In this part you need to prepare a presentation of **using R markdown** about the analysis that you conducted in Q4. 
+
+1. Your presentation should include
+
+   * A title page.
+   * A slides in which you print the variables you include in the model for 5 
+     observations.
+   * A slide that presents the model that you fit.
+   * A slide that presents the code to fit the model (only the code for the function you use to fit the model).
+   * A slide that presents te coefficients panel from the output.
+   * A slides that present a normal QQ plot for the standardized residuals. 
+   
+The presentation should be saved in a PDF format. You should include both PDF and Rmd file for the presentation in your solutions file.
+
+
+# Part 3: the <tt>weather</tt> data
+
+In this part of the exam, we focus on the <tt>weather</tt> dataset which is a part of the <tt>rattle</tt> R package. To access the data you need to install the package. More information can be found in https://search.r-project.org/CRAN/refmans/rattle/html/weather.html. Use the code below to access the data. 
+
+```{r, warning=FALSE, message=FALSE}
+library(rattle)
+library(ggplot2)
+library(dplyr)
+data(weather)
+names(weather)
+```
+### Solution Q6.1
+#### How many observations and variables are included in the dataset? How many missing values, per each variable, are there in the dataset?
+
+```{r}
+# Count observations (rows) and variables (columns)
+nrow(weather)
+ncol(weather)
+
+# Count missing values for each variable
+# sapply applies a function to each column
+# The function counts NA values in each column
+sapply(weather, function(x) sum(is.na(x)))
+
+# Alternative: using colSums with is.na
+colSums(is.na(weather))
+```
+
+
+## Question 6
+### Solution Q6.2
+#### Calculate the minimum and maximum for the variables <tt>MinTemp</tt>, <tt>MaxTemp</tt>, and <tt>Rainfall</tt> across the levels of the variable <tt>RainToday</tt>. Produce the panel below.
+
+```{r}
+# Group the data by RainToday (Yes / No)
+weather %>%
+  group_by(RainToday) %>%
+  
+  # Compute minimum and maximum values for selected variables
+  summarise(
+    MinTemp_min = min(MinTemp, na.rm = TRUE),   # Minimum MinTemp
+    MinTemp_max = max(MinTemp, na.rm = TRUE),   # Maximum MinTemp
+    MaxTemp_min = min(MaxTemp, na.rm = TRUE),   # Minimum MaxTemp
+    MaxTemp_max = max(MaxTemp, na.rm = TRUE),   # Maximum MaxTemp
+    Rainfall_min = min(Rainfall, na.rm = TRUE), # Minimum Rainfall
+    Rainfall_max = max(Rainfall, na.rm = TRUE)  # Maximum Rainfall
+  )
+
+```
+### Solution Q6.3
+#### In this question, we focus on the variable "precipitation (mm) in the 24 hours to 9am exceeds or not exceed  1mm (the variable <tt>RainToday</tt>). Present the distribution of this variable shown below:
+
+```{r}
+# Create a frequency table for the RainToday variable
+table(weather$RainToday)
+
+```
+
+
+### Solution Q6.4
+#### For each level of the variable <tt>RainToday</tt>, calculate the average temperature at 9am (the variable <tt>Temp9am</tt>). Produce the table below. Note that this table is sorted according to the average temperature at 9am. 
+
+```{r}
+
+# Group observations by RainToday
+weather %>%
+  group_by(RainToday) %>%
+  
+  # Calculate the average temperature at 9am
+  summarise(avg_Temp9am = mean(Temp9am, na.rm = TRUE)) %>%
+  
+  # Sort the table in descending order of average temperature
+  arrange(desc(avg_Temp9am))
+
+```
+
+
+## Question 7
+
+In this question we investigate the change in Humidity at 9am (the variable <tt>Humidity9am</tt>) over time (the variable <tt>Date</tt>). 
+
+### Solution Q7.1
+#### Produce Figure 7.1 which presents the data and a loess smoother.
+
+```{r}
+
+#option 2
+# Create a scatter plot of Humidity9am over time
+ggplot(weather, aes(Date, Humidity9am)) +
+  
+  # Add data points
+  geom_point() +
+  
+  # Add a loess smoothing curve
+  geom_smooth(method = "loess") +
+  
+  # Label the axes
+  labs(x = "Date", y = "Humidity9am")
+
+
+```
+
+### Solution Q7.2
+#### In Figure 7.2, the information about rain in the following day (the variable <tt>RainTomorrow</tt>) was added. Produce the same figure. 
+
+```{r}
+
+ggplot(weather, aes(x = Date, y = Humidity9am, color = RainTomorrow)) +
+  geom_point(alpha = 0.5) +                          # Points colored by RainTomorrow
+  geom_smooth(method = "loess", se = TRUE) +         # Loess smoother
+  labs(x = "Date", y = "Humidity9am") +
+  theme_minimal()
+
+#option 2
+# Scatter plot of Humidity9am over time, colored by RainTomorrow
+ggplot(weather, aes(Date, Humidity9am, color = RainTomorrow)) +
+  
+  # Add points
+  geom_point() +
+  
+  # Add loess smoother by RainTomorrow group
+  geom_smooth(method = "loess") +
+  
+  # Label axes
+  labs(x = "Date", y = "Humidity9am")
+
+```
+
+
+### Solution Q7.3
+#### Produce Figure 7.3.
+```{r}
+# Scatter plot with separate panels for RainTomorrow
+ggplot(weather, aes(Date, Humidity9am)) +
+  
+  # Add points
+  geom_point() +
+  
+  # Add loess smoother
+  geom_smooth(method = "loess") +
+  
+  # Create separate panels for each RainTomorrow level
+  facet_wrap(~ RainTomorrow) +
+  
+  # Label axes
+  labs(x = "Date", y = "Humidity9am")
+
+```
+
+
+
+
+### Solution Q7.4
+#### Produce Figure 7.4 that presents the Humidity at 9am over time by levels of rain in the following day (<tt>RainTomorrow</tt>) only for rainy days today (the variable <tt>RainToday</tt>).
+
+```{r}
+# Filter data to include only days when it rained today
+weather %>%
+  filter(RainToday == "Yes") %>%
+  
+  # Create scatter plot of Humidity9am over time
+  ggplot(aes(Date, Humidity9am)) +
+  
+  # Add points
+  geom_point() +
+  
+  # Add loess smoother
+  geom_smooth(method = "loess") +
+  
+  # Create panels by RainTomorrow
+  facet_wrap(~ RainTomorrow) +
+  
+  # Label axes
+  labs(x = "Date", y = "Humidity9am")
+
+```
+
+
+
+
+### Solution Q7.5
+#### Produce the 2x2 table below of "rain today" versus "rain tomorrow" and conduct a $\chi^{2}$ to test the hypothesis that the events "rain today" and "rain tomorrow" are independent.
+
+```{r}
+# Create a contingency table of RainToday vs RainTomorrow
+tab_rain <- table(weather$RainToday, weather$RainTomorrow)
+
+# Print the contingency table
+tab_rain
+
+# Perform a chi-square test of independence
+chisq.test(tab_rain)
+
+```
+
+
+## Question 8
+
+1. Define a new categorical variable, <tt>MinTemp_cat</tt>, in the following way: Re-code the variable <tt>MinTemp</tt> into three categories:
+
+    MinTemp <0: Low.\
+    MinTemp 0-10: Medium.\
+    MinTemp >10: High.
+    
+Count how many observations are included in each category.
+
+2. Produce the pie plot and the barplot in a figure with one row of two columns, as presented in Figure 8.1.
+
+3. Fit a One-Way ANOVA model with wind speed at 3pm (the variable <tt>WindSpeed3pm</tt>) as a response and the new categorical variable <tt>MinTemp_cat</tt> as a factor. Test the hypothesis that the wind speed at 3pm is equal across the levels of the <tt>MinTemp_cat</tt>.  
+
+4. Define a new categorical variable <tt>Evaporation_cat</tt> in the following way: Re-code the variable <tt>Evaporation</tt> into three categories:
+
+    Evaporation 0-3: Low.\
+    Evaporation 3-8: Medium.\
+    Evaporation > 8: High.
+    
+  Produce Figure 8.2. 
+
+
+### Solution Q8.1
+```{r}
+# Create a categorical variable based on MinTemp ranges
+weather$MinTemp_cat <- cut(
+  weather$MinTemp,
+  breaks = c(-Inf, 0, 10, Inf),              # Temperature intervals
+  labels = c("Low", "Medium", "High")       # Category labels
+)
+
+# Count observations in each category
+table(weather$MinTemp_cat)
+
+```
+
+### Solution Q8.2
+```{r}
+# Set plotting area to 1 row and 2 columns
+par(mfrow = c(1, 2))
+
+# Create a pie chart of MinTemp categories
+pie(table(weather$MinTemp_cat),
+    main = "MinTemp Categories")
+
+# Create a barplot of MinTemp categories
+barplot(table(weather$MinTemp_cat),
+        main = "MinTemp Categories",
+        ylab = "Count")
+
+```
+
+### Solution Q8.3
+```{r}
+# Fit a one-way ANOVA model
+anova_model <- aov(WindSpeed3pm ~ MinTemp_cat, data = weather)
+
+# Display ANOVA results
+summary(anova_model)
+
+```
+
+### Solution Q8.4
+```{r}
+# Create categorical variable for Evaporation
+weather$Evaporation_cat <- cut(
+  weather$Evaporation,
+  breaks = c(-Inf, 3, 8, Inf),               # Evaporation intervals
+  labels = c("Low", "Medium", "High")        # Category labels
+)
+
+# Create a boxplot of WindSpeed3pm by Evaporation category
+ggplot(weather, aes(Evaporation_cat, WindSpeed3pm, fill = Evaporation_cat)) +
+  geom_boxplot()
+
+```
+
+
+## Question 9 
+
+For this question, use the data set created in Q8.
+
+1. Use the categorical variable <tt>MinTemp_cat</tt> defined in Q8.1. Exclude the observation for which the <tt>MinTemp_cat</tt> is equal to "Medium". Produce Figure 9.1 which shows separate density plots of <tt>Evaporation</tt> for the low and high categories of the variable <tt>MinTemp_cat</tt>.
+
+2. For subjects with Low level of <tt>MinTemp</tt>, conduct a t-test to test the hypothesis that the mean of the variable <tt>Evaporation</tt> is equal between the low and high minimum temperature groups (the variable <tt>Cloud9am_level</tt>), where <tt>Cloud9am_level</tt> is a categorical variable with two levels: "Low" for values below or equal to the median, and "High" for values above the median.
+
+3. Create a R object that contains the $95\%$ confidence interval for the mean difference. **DO NOT** use <tt>object=c(-0.6694708, 0.4144708)</tt>. 
+
+
+
+### Solution Q9.1
+```{r}
+# Create a new dataset excluding observations with MinTemp_cat == "Medium"
+weather_q9 <- weather %>%
+  filter(MinTemp_cat %in% c("Low", "High"))
+
+# Create density plots of Evaporation for Low and High MinTemp categories
+ggplot(weather_q9, aes(Evaporation, fill = MinTemp_cat)) +
+  
+  # Add density curves
+  geom_density(alpha = 0.4) +
+  
+  # Label axes and title
+  labs(
+    x = "Evaporation",
+    y = "Density",
+    fill = "MinTemp Category",
+    title = "Density of Evaporation by MinTemp Category"
+  )
+
+```
+
+### Solution Q9.2
+```{r}
+# Subset the data to include only observations with Low MinTemp
+weather_low_min <- weather %>%
+  filter(MinTemp_cat == "Low")
+
+# Calculate the median of Cloud9am (excluding missing values)
+cloud_median <- median(weather_low_min$Cloud9am, na.rm = TRUE)
+
+# Create a new categorical variable Cloud9am_level
+weather_low_min$Cloud9am_level <- ifelse(
+  weather_low_min$Cloud9am <= cloud_median,
+  "Low",
+  "High"
+)
+
+# Conduct a two-sample t-test for Evaporation
+t_test_q9 <- t.test(
+  Evaporation ~ Cloud9am_level,
+  data = weather_low_min
+)
+
+# Print the t-test results
+t_test_q9
+
+```
+
+### Solution Q9.3
+```{r}
+# Extract the 95% confidence interval from the t-test result
+ci_q9 <- t_test_q9$conf.int
+
+# Print the confidence interval
+ci_q9
+
+```
+
+
+
+## Question 10 
+
+For this question, use the original <tt>weather</tt> dataset.
+
+1. Test if the average <tt>MaxTemp</tt> significantly different on days when it rained today vs. when it didn’t?
+
+2. Formulate a linear regression model to predict the variable <tt>MaxTemp</tt> using the variables  <tt>MinTemp</tt> and <tt>Humidity3pm</tt> as predictors and plot the observed values of <tt>MaxTemp</tt> versus the predicted values shown in Figure 10.1.
+
+3. Create a histogram of the <tt>WindGustSpeed</tt> variable in which only days with <tt>Rainfall</tt> < 10 mm are included (as shown in Figure 10.2).
+
+
+### Solution Q10.1
+```{r}
+# Perform a two-sample t-test comparing MaxTemp
+# between days with RainToday = Yes and RainToday = No
+t_test_q10 <- t.test(
+  MaxTemp ~ RainToday,
+  data = weather
+)
+
+# Print the t-test results
+t_test_q10
+
+```
+
+### Solution Q10.2
+```{r}
+# Fit a linear regression model predicting MaxTemp
+# using MinTemp and Humidity3pm as predictors
+model_q10 <- lm(
+  MaxTemp ~ MinTemp + Humidity3pm,
+  data = weather
+)
+
+# Calculate predicted values of MaxTemp from the model
+predicted_MaxTemp <- predict(model_q10)
+
+# Create a scatter plot of observed vs predicted MaxTemp
+plot(
+  predicted_MaxTemp,         # x-axis: predicted values
+  weather$MaxTemp,           # y-axis: observed values
+  xlab = "Predicted MaxTemp",
+  ylab = "Observed MaxTemp",
+  main = "Observed vs Predicted MaxTemp"
+)
+
+# Add a 45-degree reference line
+abline(0, 1)
+
+```
+
+### Solution Q10.3
+```{r}
+# Subset the data to include only days with Rainfall < 10 mm
+weather_rain_lt10 <- weather %>%
+  filter(Rainfall < 10)
+
+# Create a histogram of WindGustSpeed
+hist(
+  weather_rain_lt10$WindGustSpeed,
+  main = "Histogram of WindGustSpeed",
+  xlab = "WindGustSpeed",
+  breaks = 10
+)
+
+```
+
+
+
+# Part 4: the <tt>titanic_train</tt> data
+
+In this part of the exam, the questions are focused on the <tt>titanic_train</tt> dataset which is a part of the <tt>titanic</tt> R package. The dataset gives information about survival of passengers after the titanic accident and other personal information about the passengers. To access the data you need to install the package. More information about the dataset and variables can be found in https://rdrr.io/cran/titanic/man/titanic_train.html. Use the code below to access the data. 
+
+```{r, warning=FALSE, message=FALSE}
+library(titanic)
+data("titanic_train")
+names(titanic_train)
+```
+
+## Question 11 
+
+1. Filter out observations with missing values and define a new dataset: <tt>new_titanic_train</tt>.
+How many observations and variables are included in the new dataset?
+
+2. For each level of survived status (the variable <tt>Survived</tt>), identify the top 5 passengers with highest number of siblings/spouses aboard (the variable <tt>SibSp</tt>) and lowest age (the variable <tt>Age</tt>) values and produce the object bellow.
+
+3. Test if the number of siblings/spouses aboard is equal for passengers who survived and passengers who not survived 
+
+
+
+### Solution Q11.1
+```{r}
+#install.packages("titanic")
+
+# METHOD: Data cleaning (complete-case analysis)
+# HOW IT WORKS:
+# na.omit() removes any row that contains at least one missing (NA) value.
+# This ensures that all variables are fully observed.
+
+# Remove all rows that contain at least one missing value
+new_titanic_train <- na.omit(titanic_train)
+
+# METHOD: Data inspection
+# HOW IT WORKS:
+# dim() returns the number of rows (observations) and columns (variables).
+
+# Display the number of rows (observations) and columns (variables)
+dim(new_titanic_train)
+
+
+```
+
+### Solution Q11.2
+```{r}
+new_titanic_train %>%
+  
+  # METHOD: Grouping (group_by)
+  # HOW IT WORKS:
+  # group_by() splits the data into groups based on Survived (0 or 1).
+  
+  # Group passengers by survival status (0 = not survived, 1 = survived)
+  group_by(Survived) %>%
+  
+  # METHOD: Sorting (arrange)
+  # HOW IT WORKS:
+  # desc(SibSp) sorts from largest to smallest number of siblings/spouses.
+  # Age sorts from youngest to oldest within the same SibSp.
+  
+  # Sort first by number of siblings/spouses (descending),
+  # then by age (ascending)
+  arrange(desc(SibSp), Age) %>%
+  
+  # METHOD: Subsetting rows (slice_head)
+  # HOW IT WORKS:
+  # slice_head(n = 5) keeps the first 5 rows from each group.
+  
+  # Select the first 5 passengers in each survival group
+  slice_head(n = 5)
+
+```
+
+### Solution Q11.3
+```{r}
+
+# METHOD: Two-sample t-test
+# HOW IT WORKS:
+# Compares the means of SibSp between two independent groups:
+# survivors and non-survivors.
+# Assumes approximate normality of the means.
+
+# Perform a two-sample t-test comparing the mean number of siblings/spouses
+# between survivors and non-survivors
+t.test(SibSp ~ Survived, data = new_titanic_train)
+
+
+```
+
+
+## Question 12 
+
+For the analysis in this question, use the dataset <tt>new_titanic_train</tt> that was created in Q11.1.
+
+1. The variable <tt>Pclass</tt> gives information about the class in which the passenger traveled. How many passengers traveled in the first class?
+
+2. For the analysis in this question we include only passengers who traveled in the second and the third class. Use the function <tt>prop.test()</tt> to test the null hypothesis that the proportion of passengers survived the the second class is equal to the proportion of passengers survived in the third class.
+
+3. Produce Figure 12.1.
+
+4. Define a categorical variable which take the value of "young" for passengers with age younger than or equal to 40 years old and the value of "old" for passengers older than 40 years old. Produce Figure 12.2.
+
+5. For the analysis in this question we include only the **female passengers** who traveled in the second and the third class. Let $\pi_{F2}$ and $\pi_{F3}$ be the proportion of females who survived the accident in the second and the third class, respectively. 
+
+  * Estimate $\pi_{F2}-\pi_{F3}$. 
+  * Construct a $90\%$ interval for the difference $\pi_{F2}-\pi_{F3}$.
+
+### Solution Q12.1
+```{r}
+
+# METHOD: Logical counting
+# HOW IT WORKS:
+# (Pclass == 1) returns TRUE/FALSE.
+# sum() counts how many TRUE values exist.
+
+# Count number of passengers in first class
+sum(new_titanic_train$Pclass == 1)
+
+```
+
+### Solution Q12.2
+```{r}
+
+# METHOD: Filtering
+# HOW IT WORKS:
+# Keeps only passengers in second or third class.
+
+# Keep only second and third class passengers
+class_23 <- new_titanic_train %>%
+  filter(Pclass %in% c(2, 3))
+
+# METHOD: Contingency table
+# HOW IT WORKS:
+# table() counts combinations of Survived and Pclass.
+
+# Create contingency table of survival by class
+tab <- table(class_23$Survived, class_23$Pclass)
+
+# METHOD: Extract counts
+# HOW IT WORKS:
+# Extracts the number of survivors (Survived == 1) per class.
+
+# Extract number of survivors per class
+x <- tab["1", ]
+
+# METHOD: Column sums
+# HOW IT WORKS:
+# Calculates total passengers per class.
+
+# Extract total passengers per class
+n <- colSums(tab)
+
+# METHOD: Two-sample proportion test
+# HOW IT WORKS:
+# prop.test() compares survival proportions between class 2 and class 3.
+
+# Proportion test
+prop.test(x = x, n = n)
+
+```
+
+### Solution Q12.3
+```{r}
+# METHOD: Proportional bar plot
+# HOW IT WORKS:
+# geom_bar(position = "fill") scales bars so heights sum to 1.
+
+# Barplot of survival by class
+ggplot(class_23, aes(factor(Pclass), fill = factor(Survived))) +
+  geom_bar(position = "fill") +
+  labs(x = "Passenger Class", y = "Proportion")
+
+```
+
+### Solution Q12.4
+```{r}
+
+# METHOD: Variable recoding
+# HOW IT WORKS:
+# ifelse() assigns "young" or "old" based on age threshold.
+
+# Create age group variable
+class_23$Age_group <- ifelse(class_23$Age <= 40, "young", "old")
+
+# Barplot of survival by age group
+ggplot(class_23, aes(Age_group, fill = factor(Survived))) +
+  geom_bar(position = "fill")
+
+```
+
+### Solution Q12.5
+
+## Question 13 
+
+In this question we use the <tt>titanic_train</tt> dataset.
+
+1. Remove missing values from the variables <tt>Fare</tt> and <tt>Age</tt> and create a new dataset, <tt>new_TitanicSurvived3</tt>. How many observations are included in the new dataset?
+
+2. Create a new variable, <tt>Fare_level</tt>, which categorizes the variable <tt>Fare</tt> as "Low", "Normal", or "High" based on quantiles (i.e., bottom 25% as Low, 25%-75% as Normal, and top 25% as High).
+
+3. Calculate  the mean (mean_Age ) and standard deviation (sd_Age ) of the variable Age within
+each Fare_level category and produce the table below,
+
+4. Produce figure 13.1 that shows the mean age per fare level $\pm$ the standard deviation.
+
+
+### Solution Q13.1
+```{r}
+# Remove missing values in Fare and Age
+new_TitanicSurvived3 <- titanic_train %>%
+  filter(!is.na(Fare), !is.na(Age))
+
+# Display number of observations
+nrow(new_TitanicSurvived3)
+
+```
+
+### Solution Q13.2
+```{r}
+# Compute mean and SD of Age by Fare_level
+new_TitanicSurvived3 %>%
+  group_by(Fare_level) %>%
+  summarise(
+    mean_Age = mean(Age),
+    sd_Age = sd(Age)
+  )
+
+```
+
+### Solution Q13.3
+### Solution Q13.4
+
+## Question 14
+
+In this question we use the dataset <tt>new_TitanicSurvived3</tt> that was created in Q13.1. 
+
+1. Define a new categorical variable (<tt>Age_group</tt>) in the following way:
+
+    * Age < 10 ~ "Under 10",
+    * Age >= 10 & Age < 20 ~ "10-19",
+    * Age >= 20 & Age < 30 ~ "20-29",
+    * Age >= 30 ~ "30+"
+
+Produce Figure 14.1.
+
+2. Figure 14.2 shows multi boxplot displaying the distribution of the variable <tt>Age</tt> by Age groups (<tt>Age_group</tt>), separated by <tt>Survived</tt> status. Note that the data points in Figure 14.2 are colored according to the  <tt>Fare_level</tt>. Produce Figure 14.2.
+
+3. Create an interactive version of Figure 14.2 in which you can identify the gender of each observation in the Figure (shown in Figure 14.3). 
+
+### Solution Q14.1
+### Solution Q14.2
+### Solution Q14.3
+
+
+## Question 15 
+
+1. Write a function that receives as an input: 
+
+  * A data frame (<tt>data</tt>).
+  * A name of a categorical variable (<tt>group_col</tt>).
+  * Names of two numerical variables (<tt>numerical var 1</tt>, <tt>numerical var 2</tt>). 
+  
+The function output should be a scatterplot of numerical variable 1 versus numerical variable 2 with a regression line across the level of the factor.
+
+2. Apply the function that you wrote in Q15.1 to the data frame (<tt>titanic_train</tt>), use the variable <tt>Survived</tt> as the categorical variable and the two numerical variables in the data set <tt>Fare</tt> and <tt>Age</tt>. The expected output is shown in Figure 15.1
+
+3. Figure 15.1 is a static figure. Produce an interactive version of Figure 15.1 that allows the users to identify, for each data point in the figure, the age and the class of the passenger.  
+
+4. Apply the function that was written in Q15.1 to a data frame that contains all the passengers from <tt>titanic_train</tt> for whom the <tt>Fare</tt> is lower than 175. Use the variable <tt>Survived</tt> as the categorical variable and the two numerical variables in the data set <tt>Fare</tt> and <tt>Age</tt>. The expected output is shown in Figure 15.2.
+
+
+### Solution Q15.1
+### Solution Q15.2
+### Solution Q15.3
+### Solution Q15.4
+
+
+
+## Question 16.
+
+1. Create a new dataset, <tt>TitanicSurvived5</tt>, from the original dataset <tt>titanic_train</tt> and remove missing values.
+
+2. Using the new dataset created in Q16.1, create another dataset called <tt>median_Age_data</tt>. This new dataset should satisfy the three conditions: 
+
+  * Only passengers who are older than 40 years (i.e., <tt>Age > 40</tt>),
+  * Only passengers who are belong to third class (<tt>Pclass == 3</tt>),
+  * Only passengers whose Age is greater than the median Age among all passengers over 40 and in third class.
+
+Hint: Apply a second filtering step based on the median Age within the already filtered group (<tt>Age > 40</tt> and <tt>Pclass == 3</tt>).
+
+How many observations are included in this final dataset?
+
+3. Using the dataset created in Question Q16.2, create a new dataset <tt>selected_median_Age</tt> which includes the variables <tt>Age</tt>, <tt>Pclass</tt>, <tt>SibSp</tt>, <tt>Fare</tt>, <tt>Survived</tt> variables. Sort the data accrding to the variable <tt>Fare</tt> and display the last six observations of the dataset. 
+
+
+### Solution Q16.1
+### Solution Q16.2
+### Solution Q16.3
+
+
+## Question 17
+
+In this question we use the dataset <tt>TitanicSurvived5</tt> that was created in Q16.1.
+
+1. Use a **for loop** in which you calculate, at each step of the loop, the correlation between age (the variable <tt>Age</tt>) and passenger fare (the variable <tt>Fare</tt>) for each level of number of siblings/spouses aboard (the variable <tt>SibSp</tt>). This mean that in step 1 you calculate the correlation between <tt>Age</tt> and <tt>Fare</tt> for observation with <tt>SibSp</tt>=0 etc. Produce the data frame bellow.
+
+2. In the above panel, correlations between the variables for observations with number of 5 siblings/spouses aboard is NA. Change the for loop on Q17.1 so the NA values will not be included in the panel.
+
+
+### Solution Q17.1
+### Solution Q17.2
+
+
+
+## Question 18
+
+In this question, we use the dataset <tt>titanic_data</tt>, which contains only the complete cases (without missing values) from the <tt>titanic_train</tt> dataset.
+
+1.Produce the interactive plot which is shown Figure 18.1, you should look at the HTML of of the exam to see the interactive version. 
+
+2. Produce the interactive plot which is shown Figure 18.2.  It is similar to Figure 18.1, but now points (and the regression lines) are colored by survival status. You need to look at the HTML version of the exam to see the figure in an interactive format. 
+
+
+### Solution Q18.1
+### Solution Q18.2
+
+
+## Question 19
+In this question we use the dataset <tt>titanic_train</tt>.
+
+1. Fit a logistic regression model to predict survival (the variable <tt>Survived</tt>) using the gender (the variable <tt>Sex</tt>) and age (the variable <tt>Age</tt>) as predictors.
+
+2. Based on the predicted values of the model in Q19.1, define a survived passenger as a passenger from whom the predicted probability for surviving is greater than 0.5. How many passengers the fitted model predict survival?
+
+3. Produce the interactive histogram for the variable <tt>Fare</tt> by the level of the factor <tt>Pclass</tt> as shown in Figure 19.1. Note that the red vertical lines represent the mean by <tt>Pclass</tt> group. You need to look at the HTML version of the exam to see the figure in an interactive format. 
+
+
+
+### Solution Q19.1
+### Solution Q19.2
+### Solution Q19.3
+
+
+## Question 20
+
+In this question, we use the dataset <tt>titanic_data</tt> to explore survival differences across newly defined risk groups based on fare and class.
+
+1. Create a new dataset called <tt>titanic_clean</tt> by removing observations with missing values. How many observations are included in this dataset?
+
+2. Create a new variable <tt>fare_class_score</tt> defined by:
+
+$$\mathrm{fare\_class\_score} = \log(Fare + 1) \times (4 - Pclass).$$
+
+Add this variable to the <tt>titanic_clean</tt> dataset. Display the first 5 observations with the highest <tt>fare_class_score</tt>. Find the $25\%$, $50\%$ and $75\%$ qualtiles of <tt>fare_class_score</tt>. 
+
+3. Based on quantiles of the variable <tt>fare_class_score</tt>, categorize passengers into three a new categorical variable (<tt>Risk_group</tt>):
+
+ * `<=25%` → **Low**
+ * `25%–75%` → **Medium**
+ * `> 75%` → **High**
+
+How many observations are in each <tt>Risk_group</tt>?
+
+4. Use the dataset `titanic_clean`, compute the survival rate for each group defined by the variable `Risk_group` and calculate a $95\%$ confidence interval for the survival rate (per risk group).
+
+To do this, follow these steps:
+
+1. Group the data by `Risk_group`.
+2. For each group, calculate the following:
+   - `SurvivalRate`: the average of the variable `Survived` (i.e., proportion of passengers who survived).
+   - `n`: the number of observations in the group.
+   - `se`: the standard error of the survival rate using the formula  
+     \[
+     \mathrm{se} = \sqrt{\frac{p(1 - p)}{n}}, \quad \mathrm{where } \quad p = \mathrm{SurvivalRate}
+     \]
+   - `lower`: the lower limit of the 95% confidence interval  
+     \[
+     \mathrm{lower} = \mathrm{SurvivalRate} - 1.96 \times \mathrm{se}
+     \]
+   - `upper`: the upper limit of the 95% confidence interval  
+     \[
+     \mathrm{upper} = \mathrm{SurvivalRate} + 1.96 \times \mathrm{se}
+     \]
+
+Create an R object named `survival_rate` that contains following statistics per risk group:  survival rate, standard error, number of observations per group, lower limit of the C.I, upper limit of the C.I.
+
+
+### Solution Q20.1
+### Solution Q20.2
+### Solution Q20.3
+### Solution Q20.4
+
